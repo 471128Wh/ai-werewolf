@@ -13,7 +13,7 @@ from engine import emotion
 
 KINDS = ("decide", "speech", "vote", "knife", "schema_reject")
 SNAPSHOT_FIELDS = ("t", "day", "phase", "kind", "actor", "basis", "raw", "parsed", "state")
-EVENT_FIELDS = ("id", "day", "phase", "kind", "actor", "detail")
+EVENT_FIELDS = ("id", "day", "phase", "kind", "actor", "detail", "seq")
 RAW_CAP = 4000
 
 
