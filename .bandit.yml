@@ -1,0 +1,8 @@
+# bandit 配置（Q-34/Q-41 首跑期）：只扫生产代码；B101（assert）在 tests 放行。
+exclude_dirs:
+  - tests
+  - data
+  - personas
+  - docs
+skips:
+  - B101

@@ -1,0 +1,8 @@
+id: s13_gravekeeper_night1_no_info
+title: 守墓人首夜无信息
+board: gargoyle
+seed: 1
+roles: {4: 守墓人}
+state: {day: 1}
+expect: {night_log: [{kind: 守墓, target: null, result: 无信息, actor: 4}]}
+purpose: 首夜无放逐→守墓人无信息（night._gravekeeper_action）

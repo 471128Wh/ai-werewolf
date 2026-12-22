@@ -1,0 +1,13 @@
+# requirements.lock（Q-34 依赖锁定登记表；禁浮动版本——全部为锁定值；首跑期以 pip freeze 核对覆盖）
+openai==1.59.6
+flask==3.1.0
+pytest==8.3.4
+pyyaml==6.0.2
+# 首跑期门禁工具（Q-24～Q-45；配置文本已齐，入关见 ci.yml 注释步）
+bandit==1.8.0
+radon==6.0.1
+mypy==1.15.0
+ruff==0.9.4
+coverage==7.6.10
+vulture==2.14
+hypothesis==0.186.0

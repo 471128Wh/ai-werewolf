@@ -1,0 +1,8 @@
+id: s03_double_knife_break_shield
+title: 机械狼双刀破盾
+board: mech
+seed: 1
+roles: {3: 机械狼, 7: 村民}
+state: {day: 2, _wolf_knife_prefs: [], knife_second: 7, guard_target: 7, witch_save_target: 7}
+expect: {alive: {7: false}, deaths: [{pid: 7, cause: 双刀, note: 破盾刀}]}
+purpose: 双刀无视守护与解药（night._resolve）

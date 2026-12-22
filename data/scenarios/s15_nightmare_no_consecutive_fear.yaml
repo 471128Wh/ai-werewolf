@@ -1,0 +1,8 @@
+id: s15_nightmare_no_consecutive_fear
+title: 梦魇不可连恐同一人
+board: nightmare
+seed: 1
+roles: {3: 梦魇, 8: 村民}
+state: {day: 1, fear_last: 8}
+expect: {feared_tonight: null}
+purpose: 目标 8 被 fear_last 排除→强制重问仍 8→None（night._fear_action）

@@ -1,0 +1,8 @@
+id: s06_idiot_flip_on_exile
+title: 白痴翻牌免死
+board: idiot
+seed: 1
+roles: {11: 白痴}
+state: {day: 1, sheriff: 11}
+expect: {alive: {11: true}, flipped: true, sheriff: null, speeches_tag: 翻牌发言}
+purpose: 放逐白痴→翻牌免死、失去投票权、警徽处置（day._finish_exile／badge.badge_flip）

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "personas/schema.json",
+  "title": "Persona card v21.0（D-06）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "name", "self_address", "core_identity", "personality_core", "game_contrast", "soul_traits"],
+  "properties": {
+    "slug": {"type": "string", "pattern": "^[a-z]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "community_names": {"type": "array", "items": {"type": "string"}, "maxItems": 8},
+    "self_address": {"type": "string"},
+    "called_by_others": {"type": "array", "items": {"type": "string"}},
+    "nickname_responses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trigger", "response"],
+        "additionalProperties": false,
+        "properties": {"trigger": {"type": "string"}, "response": {"type": "string"}}
+      }
+    },
+    "calls_others": {"type": "object", "additionalProperties": {"type": "string"}},
+    "relationship_to_human": {"type": "string"},
+    "calls_human": {"type": "string"},
+    "core_identity": {"type": "string"},
+    "appearance": {"type": "string"},
+    "personality_core": {"type": "string"},
+    "life_details": {"type": "string"},
+    "game_contrast": {"type": "string"},
+    "skills": {"type": "string"},
+    "dialogue_examples": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "game_speech": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "soul_traits": {"type": "string"},
+    "aggression": {"type": "number", "minimum": 0, "maximum": 1},
+    "wolf_style": {"type": "string", "enum": ["冲锋", "深水", "悍跳", "倒钩", "跟票"]},
+    "opening_example": {"type": "string"}
+  }
+}

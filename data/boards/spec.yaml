@@ -1,0 +1,46 @@
+# RulesSpec（R22-01 规则即数据，v22.0-snap-007）：角色／夜间动作／交互表／GUN_OK／死因／夜间归属由本文件生成（engine/rules.py 读取）；
+# 各板在 data/boards/<id>.yaml。缺文件或坏文件 → engine/rules.py 回退 config 内联常量（零行为变化双轨）。
+# Q-40 strict：加载期校验——席位守恒／≥1 神职／狼 1–6／夜序含 wolf_knife／角色与动作已登记／死因已登记。
+version: v22.0-snap-007
+seats: 12
+sheriff_weight: 1.5
+roles:
+  预言家: {camp: 好人, team: 神, action: seer}
+  女巫: {camp: 好人, team: 神, action: witch}
+  猎人: {camp: 好人, team: 神, action: null, gun: true}
+  守卫: {camp: 好人, team: 神, action: guard}
+  白痴: {camp: 好人, team: 神, action: null, flip: true}
+  骑士: {camp: 好人, team: 神, action: null, duel: true}
+  守墓人: {camp: 好人, team: 神, action: gravekeeper}
+  摄梦人: {camp: 好人, team: 神, action: dream}
+  通灵师: {camp: 好人, team: 神, action: medium}
+  村民: {camp: 好人, team: 民, action: null}
+  狼人: {camp: 狼, team: 狼, small: false, detonate: true, action: null}
+  白狼王: {camp: 狼, team: 狼, small: false, detonate: true, take: true, action: null}
+  狼王: {camp: 狼, team: 狼, small: false, gun: true, action: null}
+  梦魇: {camp: 狼, team: 狼, small: false, detonate: true, action: nightmare}
+  机械狼: {camp: 狼, team: 狼, small: true, action: learn}
+  石像鬼: {camp: 狼, team: 狼, small: true, action: gargoyle}
+night_actions:
+  guard: {handler: _guard_action, forced: false, actor: 守卫}
+  wolf_knife: {handler: _wolf_round, forced: true, actor: 狼}
+  seer: {handler: _seer_action, forced: true, actor: 预言家}
+  witch: {handler: _witch_action, forced: false, actor: 女巫}
+  learn: {handler: _learn_action, forced: false, actor: 机械狼}
+  medium: {handler: _medium_action, forced: true, actor: 通灵师}
+  gargoyle: {handler: _gargoyle_action, forced: true, actor: 石像鬼}
+  dream: {handler: _dream_action, forced: true, actor: 摄梦人}
+  nightmare: {handler: _fear_action, forced: true, actor: 梦魇}
+  gravekeeper: {handler: _gravekeeper_action, forced: true, actor: 守墓人}
+interactions:
+  knife_guarded_and_saved: {outcome: death, cause: 夜刀, note: 同守同救, flag: guard_blocked}
+  knife_guarded_or_saved: {outcome: survive}
+  knife_double: {outcome: death, cause: 双刀, note: 破盾刀}
+  poison_vs_mech_guard: {outcome: reflect, cause: 反伤, note: 学习守护反弹毒药}
+  dream_twice: {outcome: death, cause: 梦游二次}
+  dreamer_dies_links_dreamer: {outcome: death, cause: 梦游连坐}
+  dreamer_immune: {causes: [夜刀, 双刀, 毒杀]}
+gun_ok_causes: [夜刀, 放逐, 枪杀]
+gun_ok_extra: 双刀
+night_attribution: [夜刀, 双刀, 毒杀, 枪杀]
+death_causes: [夜刀, 双刀, 毒杀, 枪杀, 反伤, 梦游二次, 梦游连坐, 放逐, 决斗, 自爆, 白狼王带走]

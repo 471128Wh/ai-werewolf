@@ -1,0 +1,8 @@
+id: s18_human_three_invalid_inputs
+title: 人类三次无效投票输入
+board: classic
+seed: 1
+human_seat: 11
+state: {day: 1}
+expect: {vote_violations_delta: 1, no_crash: true}
+purpose: Z-22——三次无效不静默丢票：计违规＋重问（day._collect_ballots／_check_vote_reason）

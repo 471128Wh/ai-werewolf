@@ -1,0 +1,8 @@
+id: s11_knight_duel_success
+title: 骑士决斗到狼
+board: white_knight
+seed: 1
+roles: {3: 骑士, 6: 白狼王}
+state: {day: 1}
+expect: {alive: {6: false, 3: true}, day_ended: true, deaths: [{pid: 6, cause: 决斗, actor: 3}]}
+purpose: 决斗成功→目标出局、白天结束（day._try_duel）

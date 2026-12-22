@@ -1,0 +1,7 @@
+id: s09_first_blast_interrupts_election
+title: 第一爆中断竞选
+board: classic
+seed: 1
+state: {day: 1, election_state: pending}
+expect: {election_state: interrupted, day_ended: true, sheriff_election_done: false, detonations_total: 1}
+purpose: 双爆两日状态机场景一（day._detonate）

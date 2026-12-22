@@ -1,0 +1,9 @@
+# Changelog
+## v22.0-snap-007（任务书 v3.15）
+- 重新开始：snap-004 1–8 包、snap-006 1/N–13/N、snap-005 全部作废（不作基线、不续接、不补课、不引用）；本批 snap-007第1–29包全树重发，并集＝到场全树。
+- M 组 10 件无源补写（records/settle/badge/emotion/memory/recall/focus/aggregate/reviewer/audit_keys）：契约来自消费方＋测试；金丝雀 15 条锚点逐字在位。
+- Z 组四档：P1 八项已修有测——Z-09 重验通过（test_persona 与 validate_all 均对 render_block 输出扫描）；Z-13 已修（先截 body 再拼 guard；test_z13_guard_never_chopped）；Z-14 已修（raw2="" 初始化）；Z-15 已修（加载期 ConfigError 至少一神职）；Z-16 已修（跳身份仅肯定触发）；Z-21 已修（PK 后重投移出缩进）；Z-22 已修（三次无效→计违规＋重问）；Z-23 已修（yaml 括注单层＋"括注总数恰一"断言）；Z-60 已修（config.py 并入 config/__init__.py）。新立项已修：Z-61（决斗到好人骑士以死谢罪）、Z-62（audit 源码含观察路由字面→拼接）、Z-63（logic.generate 形参遮蔽＋replace 未导入）、Z-64（web replay 页 JS 三元）、Z-65（import_graph 依赖未归一包级）。测试侧修正（不改代码迁就）：Z-12（test_e03 测试内 DB.save）、Z-28（删"预期红"声明）、Z-52（test_d0x/test_d07/test_database 四处用例自身错误）、Z-24（源码/inspect 断言改行为/AST；保留清单＝信息边界 grep／金丝雀锚点／结构核）。其余 Z 项：未验·待核（以首跑为准）；Z-27 回应：C-02/C-03/C-05 属 v21 修复线，v22 不重复立项（C-03 重问已在 night.py 恢复，test_c03 转绿）。
+- 63 项：S22-01~03（enums/Protocol；解析器可切；事件溯源）｜A22-01~04（熔断退避；分相位账本；前缀缓存＋SLIM；并行适配）｜R22-01~07（spec；Repo/UoW；契约测试＋卡带消费；导入图 checker；日志 schema；cassette；审计器）｜X22-01~05（两阶段发言；法官台词；开场白库；夜聊闲聊轮；遗言）｜D22-01~11（投票权重；RAG；药物博弈；警徽流；六回路；硬规矩；立规废规；知识单元；多样性；狼队计划；做局）｜W22-01~06（a11y；时间线；SSE；回放；私密面板可视化；决策对比）｜E22-01~02（G-10 口径统一；规则文档 v3.0＝docs/architecture.md）｜C22-01~09（公共板；账本；证据链；怀疑度；正反读法；二层心智；派系；揭示；黑话）｜N22-01~16（自对弈；judge；导出；档案；规则卡；提示词版本；成本；不变量；教练；演化；路由；场景；解说；反事实；调试台；工坊）。
+- 首跑清单（配置/脚本已交付、未实跑）：pytest tests/ -q；mutation_check；smoke；audit_keys；import_graph；bandit -r engine agents web scripts -c .bandit.yml；radon cc engine agents -n B -c radon.cfg；mypy engine agents；ruff check .；coverage run -m pytest && coverage report；vulture scripts engine agents web scripts/vulture_whitelist.py；selfplay --n 20（真实 20–50 局）；首局全 prompt 泄漏扫描（R22-07）；卡带录 1 局。
+## v21.0-snap-004（基线，包 10/14 覆盖批为准）
+- 覆盖批三件 day/decisions/prompts 以包 10/14 为准；config/comm/seating 以第 07 层为准；其余各层独占。历史细节见各文件头与 docs/index-01/03。

@@ -1,0 +1,21 @@
+# 规则速查卡（N22-05）：新手引导与 /rules 路由数据源；engine/rules.validate_rules_cards 校验（id 唯一／title＋summary 非空）。
+version: v22.0-snap-007
+cards:
+  - {id: night_order, title: 夜间顺序, summary: 按板子 night_order 逐个行动；预言家先于女巫（摄梦人狼王板例外）。, detail: [机械狼/石像鬼互不知晓——不参与狼队协商, 女巫全程不可自救]}
+  - {id: knife, title: 狼刀, summary: 知情狼集体协商一刀；机械狼可学狼人后双刀（破盾）。}
+  - {id: guard_save, title: 守卫与解药, summary: 单守或单救都活；同守同救则死；双刀无视守护与解药。}
+  - {id: witch, title: 女巫, summary: 一瓶解药一瓶毒药，全程不可自救；被梦魇恐惧当夜无法用药但仍知刀口。}
+  - {id: seer, title: 预言家, summary: 每夜必验一人；机械狼永远验出"狼人"。}
+  - {id: mech, title: 机械狼, summary: 全场学习一次任意死者技能；学通灵师次夜起可验身份，学狼人可双刀一次。}
+  - {id: gargoyle, title: 石像鬼与守墓人, summary: 石像鬼查验真实底牌；守墓人验尸上一位被放逐者，只知阵营。}
+  - {id: dream, title: 摄梦人, summary: 连续两晚摄同一人则梦游者死；梦游者免疫当夜刀/毒；摄梦人当夜死则梦游者连坐。}
+  - {id: nightmare, title: 梦魇, summary: 每晚恐惧一人使其当夜技能失效；不可连续两晚恐惧同一目标。}
+  - {id: election, title: 警长竞选, summary: 预言家/通灵师必须上警；首轮只有未上警者有票；平票 PK 除对决台外都有票；警长放逐票权 1.5。}
+  - {id: vote, title: 放逐投票, summary: 格式 X号|理由；理由须含本局证据（旧怨不算）；发言归票与投票冲突时按发言归票纠正。}
+  - {id: badge, title: 警徽, summary: 持有者出局须移交 X 号或撕徽；白痴翻牌即失去警徽。}
+  - {id: gun, title: 枪, summary: 猎人/狼王被刀或被放逐可开枪带走一人；被毒死或决斗死不能开枪。}
+  - {id: duel, title: 骑士决斗, summary: 全场一次；决斗到狼立即出局入夜；决斗到好人骑士以死谢罪白天继续。}
+  - {id: idiot, title: 白痴, summary: 被放逐时翻牌免死，失去投票权；须处置警徽。}
+  - {id: detonate, title: 自爆, summary: 狼人可自爆立即结束白天；首爆中断竞选、次爆取消竞选并吞警徽；白狼王可带走一人。}
+  - {id: last_words, title: 遗言, summary: 首夜被刀者与被放逐者有遗言；自爆者非最后一狼可留指刀遗言。}
+  - {id: slang, title: 黑话速查, summary: 金水=验为好人，查杀=验为狼，悍跳=狼冒充神职，倒钩=狼踩队友，深水=潜伏不发言，撕徽=警徽作废。}

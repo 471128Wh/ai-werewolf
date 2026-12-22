@@ -1,0 +1,8 @@
+id: s02_same_guard_same_save
+title: 同守同救则死
+board: classic
+seed: 1
+roles: {1: 守卫, 4: 女巫, 6: 村民}
+state: {day: 1, _wolf_knife_prefs: [6], guard_target: 6, witch_save_target: 6}
+expect: {alive: {6: false}, deaths: [{pid: 6, cause: 夜刀, note: 同守同救}], guard_blocked: true}
+purpose: 同守同救判死并置 guard_blocked（night._resolve）

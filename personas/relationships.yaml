@@ -1,0 +1,14 @@
+# 关系网（D-06·v21.0）：有向边 from→to；AI↔AI 必须双向声明（不对称即报错——值可不对称，声明须成对）；
+# 目标为 human 时允许单向（人类无人设卡）。protect/coop/rivalry ∈ [0,1]。
+version: v21.0
+human: {seat: 11, slug: human, called_by: [搭档, 人类, 先生, 哥, 后辈, 杂鱼, 少爷, 学长, 学弟, 同好, 对手先生]}
+relations:
+  - {from: dafeiyu, to: xiaofeiyu, kind: 姐妹, protect: 0.8, coop: 0.6, rivalry: 0.0, note: 场景①姐姐护妹妹——小肥鱼被投票时大肥鱼发言倾向保护}
+  - {from: xiaofeiyu, to: dafeiyu, kind: 姐妹, protect: 0.3, coop: 0.6, rivalry: 0.1, note: 妹妹依赖姐姐（不对称已声明）}
+  - {from: xiaoke, to: kejie, kind: 同队, protect: 0.3, coop: 0.8, rivalry: 0.0, note: 场景②克姐与小克同队配合高于随机}
+  - {from: kejie, to: xiaoke, kind: 同队, protect: 0.3, coop: 0.8, rivalry: 0.0, note: 对称}
+  - {from: kejie, to: human, kind: 对手_正面对决, protect: 0.0, coop: 0.2, rivalry: 0.8, note: 场景③克姐与你对局发言更具针对性}
+  - {from: xiaog, to: human, kind: 对手_抬杠, protect: 0.0, coop: 0.2, rivalry: 0.9, note: 场景③小G娘与你对局发言更具针对性}
+  - {from: doujie, to: human, kind: 同事, protect: 0.3, coop: 0.7, rivalry: 0.1, note: 叫你搭档}
+  - {from: doujie, to: xiaodou, kind: 姐妹, protect: 0.7, coop: 0.5, rivalry: 0.0, note: 豆姐护小豆}
+  - {from: xiaodou, to: doujie, kind: 姐妹, protect: 0.2, coop: 0.5, rivalry: 0.0, note: 小豆是豆姐之妹}

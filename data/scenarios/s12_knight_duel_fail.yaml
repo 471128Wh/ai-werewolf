@@ -1,0 +1,8 @@
+id: s12_knight_duel_fail
+title: 骑士决斗到好人
+board: white_knight
+seed: 1
+roles: {3: 骑士, 6: 村民}
+state: {day: 1}
+expect: {alive: {3: false, 6: true}, day_ended: false, deaths: [{pid: 3, cause: 决斗, actor: 6}]}
+purpose: 决斗失败→骑士以死谢罪、白天继续（day._try_duel 修复后应满足）

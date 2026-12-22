@@ -1,0 +1,8 @@
+id: s05_wolf_king_gun_on_knife
+title: 狼王被刀可枪／被毒不可枪
+board: wolf_king
+seed: 1
+roles: {9: 狼王}
+state: {day: 2}
+expect: {knife_then_gun: 枪杀 present, poison_then_gun: 枪杀 absent}
+purpose: GUN_OK 白名单（settle.settle_chain）；毒杀抑制

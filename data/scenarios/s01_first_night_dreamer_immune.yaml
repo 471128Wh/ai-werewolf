@@ -1,0 +1,8 @@
+id: s01_first_night_dreamer_immune
+title: 首夜刀梦游者——免疫
+board: dream
+seed: 1
+roles: {2: 摄梦人, 5: 村民}
+state: {day: 1, _wolf_knife_prefs: [5], dreamer: 5}
+expect: {alive: {5: true}, deaths_cause_absent: {5: 夜刀}}
+purpose: 梦游者免疫当夜刀（night._resolve）

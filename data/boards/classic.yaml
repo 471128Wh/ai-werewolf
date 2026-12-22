@@ -1,0 +1,5 @@
+id: classic
+name: 预女猎守
+gods: [预言家, 女巫, 猎人, 守卫]
+wolves: [狼人, 狼人, 狼人, 狼人]
+night_order: [guard, wolf_knife, seer, witch]

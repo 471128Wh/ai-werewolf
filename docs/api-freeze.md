@@ -1,0 +1,24 @@
+# API 冻结（Q-28，v22.0-snap-007）
+冻结口径：下列签名变更须 ADR（docs/index-01/02）＋交叠清单＋对照测试；v22 新模块为首轮冻结候选，首跑后按实际签名定版（当前以文件内签名为准）。
+- engine.ports：install/install_fake/install_review(ask, ballot, sink)/reset/get/ask_decide/ask_speech/tag_emotion/store_read/wolf_channel_round/ask_many/review_channels/review_sink/parser/reset_parser（Decider 五方法契约）
+- engine.types：Player/Game/by_id/is_ai；STATE_KEYS 七域；domain_of；records.Death/Vote
+- engine.parse：parse_seat(raw, cands=None, allow_zero=False)/is_negated(text, verb=None)/negates(text, verb)
+- engine.schema：validate_action/validate_snapshot/reject；engine.glog：SNAPSHOT_FIELDS/log_decision/log_event/query/attach/snapshot_state
+- engine.settle：settle_chain(g, comm, events, scene)/_immune/decide_gun_target/is_last_wolf；engine.badge：badge_sweep/badge_flip
+- engine.memory：meta_preamble/strip_meta/validate_speech_facts/notebook_text/speech_summary_table/_claim_index
+- engine.recall：BIAS_CEIL/update_beliefs/render_beliefs/fact_check/claims_table/absorb
+- engine.emotion：SHOW_MOODS/mood_of/emotion_text/set_mood/decay/on_night_deaths/on_exile/on_speech_attacks/on_vote_result/on_sheriff_elected/_attack_targets
+- engine.focus.speech_focus；engine.aggregate：DIMS/validate_ballot/finalize/median_dims；agents.reviewer.ask_ballot
+- engine.state：new_game(board_id, human_seat, rotation_seed)/alive/wolves/known_wolves/check_win/run_game
+- engine.night：NIGHT_HANDLERS/run_night/_pick_target/_night_talk/_wolf_round/_aggregate_knife/_resolve/_knife_candidates/_witch_action/_seer_action/TALK_ROUNDS
+- engine.day：run_day/_vote_round/_collect_ballots/_tally_and_record/_finish_exile/_check_vote_reason/_sheriff_election/_can_vote_sheriff/_election_vote/_try_duel/_try_detonate/_detonate/_last_words/_polish_speech/_vote_layer/soft_truncate
+- agents.prompts：quote_player/render_speech_row/speech_digest/channel_text/build_system_core/private_info/stable_prefix/layout_report/set_variant/dyn_budget
+- agents.decisions：ai_decide/ai_speech/_normalize_action/_parse_speech/store_emotion_read/tag_speech_emotion/wolf_channel_round/farewell_notes/strategy_desc/witch_action/action_dist
+- agents.llm：call_llm/ask_messages/parse_json_block/health_check/set_phase；agents.persona：system_persona_block/few_shot/filter_output/dedupe_openers/evolution_log/apply_deltas/record_evolution
+- engine.persona：load_card/load_all/load_relationships/validate_card/validate_relationships/validate_all/render_block/relation_lines/relation_lookup/scan_tech/CardStore/set_store/store/clear_cache
+- engine.meta：_load/save/pkey/record_game/apply_meta_to_beliefs/familiar_block(_db)/tactic_line(_db)/append_tells/write_review_to_meta/Result/UnitOfWork
+- engine.database：load/save/record_game/profile/profile_line/similar/add_error/errors_of/store_persona_samples/openers_of/basis_for/Repo/install_repo/HOT/unified_dims/few_shot_from_db/record_lessons_stats
+- engine.learning：tactic_hints/cross_game_note/in_game_note/opponent_model/vote_weights/absorb_game_errors/similar_hint/cross_game_note_ex/reflect
+- config：resolve_provider/resolve_model/router_matches_runtime/BOARDS/PROVIDER_SEATS；config.seating：seat_persona/all_slugs/backup_seats/config_entry；comm.Comm
+- v22 新模块（首轮候选）：board/evidence/ledger/belief/logic/factions/reveal/wolfplan/lessons/rules_registry/diversity/timeline/replay/export/profiles/invariants/coach/counterfactual/debug/workshop/scenarios/cost/speech_pipeline/opening/judge/commentary/cassette/audit/enums/actions/events；scripts.selfplay（run/aggregate/compare）；tools.import_graph（imports_of/build_graph/package_graph/path_table/cycles/check）
+- 入口：web/app.py 路由（ROUTE_TABLE）；scripts/postgame/eval/smoke/mutation_check/vulture_whitelist/audit_keys；tools/import_personas

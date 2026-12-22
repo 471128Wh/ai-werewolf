@@ -1,0 +1,8 @@
+id: s07_sheriff_tie_pk
+title: 警长平票进 PK
+board: classic
+seed: 1
+roles: {2: 预言家, 5: 狼人, 8: 村民}
+state: {day: 1, ever_ran_for_sheriff: {2: true, 5: true, 3: true}}
+expect: {vote_kinds: [警长, 警长PK], pk_candidates_set: [2, 5], first_round_voters_exclude: [2, 5, 3]}
+purpose: 读法 B——首轮只有未上警者有票；平票→PK 发言→重投（day._election_vote）

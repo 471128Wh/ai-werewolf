@@ -1,0 +1,26 @@
+name: CI（五关）
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.10"
+    - run: pip install -r requirements.txt
+    - name: 第一关 字段审计（55 键白名单）
+      run: python scripts/audit_keys.py
+    - name: 第二关 pytest（顶层 35＋contracts 7＋chaos 3）
+      run: python -m pytest tests/ -q
+    - name: 第二关半 导入图（R22-04：无循环、无禁边）
+      run: python tools/import_graph.py
+    - name: 第三关 金丝雀（45 条必须全击杀）
+      run: python scripts/mutation_check.py
+    - name: 第四关 无 Key 冒烟
+      run: python scripts/smoke.py
+    # 首跑期入关（配置已齐：.bandit.yml／radon.cfg／pyproject.toml）——取消注释即启用
+    # - run: pip install bandit radon && bandit -r engine agents web scripts -c .bandit.yml && radon cc engine agents -n B -c radon.cfg
+    env:
+      AI_WW_API_KEY: ""
+      AI_WW_MODEL: ""

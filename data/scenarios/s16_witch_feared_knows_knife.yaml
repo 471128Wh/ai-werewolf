@@ -1,0 +1,8 @@
+id: s16_witch_feared_knows_knife
+title: 女巫被恐惧仍知刀口
+board: classic
+seed: 1
+roles: {5: 女巫, 9: 村民}
+state: {day: 2, _wolf_knife_prefs: [9], feared_tonight: 5}
+expect: {night_log: [{kind: 刀口告知, target: 9, actor: 5}], witch_save_target: null}
+purpose: 读法 A——被恐惧仍知刀口但当夜不可用药（night._witch_feared_note）

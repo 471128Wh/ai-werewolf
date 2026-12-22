@@ -1,0 +1,7 @@
+id: s08_all_run_no_voters
+title: 全员上警无投票人
+board: classic
+seed: 1
+state: {day: 1}
+expect: {sheriff_election_done: true, election_state: done, sheriff: null, pk_speech_count: 0}
+purpose: 全员上警→竞选终结、无 PK 发言、不崩（day._sheriff_election）

@@ -1,0 +1,8 @@
+id: s04_poison_reflect_mech_guard
+title: 学习守护反伤毒药
+board: classic
+seed: 1
+roles: {4: 女巫, 8: 村民}
+state: {day: 2, witch_poison_target: 8, poison_actor: 4, mech_guard_target: 8}
+expect: {alive: {8: true, 4: false}, deaths: [{pid: 4, cause: 反伤}]}
+purpose: 学习守护挡毒→下毒者反伤（night._resolve）

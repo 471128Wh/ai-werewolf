@@ -1,0 +1,5 @@
+id: mech
+name: 通灵师机械狼
+gods: [通灵师, 女巫, 猎人, 守卫]
+wolves: [机械狼, 狼人, 狼人, 狼人]
+night_order: [guard, wolf_knife, witch, learn, medium]

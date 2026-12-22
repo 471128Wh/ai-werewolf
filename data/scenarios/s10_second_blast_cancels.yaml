@@ -1,0 +1,7 @@
+id: s10_second_blast_cancels
+title: 第二爆取消竞选
+board: classic
+seed: 1
+state: {day: 2, election_state: interrupted, election_runners: [2]}
+expect: {election_state: cancelled, sheriff_election_done: true, sheriff: null, day_ended: true}
+purpose: 双爆两日状态机场景二（day._detonate）

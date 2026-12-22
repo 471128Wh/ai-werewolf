@@ -1,0 +1,5 @@
+id: dream
+name: 摄梦人狼王
+gods: [预言家, 女巫, 猎人, 摄梦人]
+wolves: [狼王, 狼人, 狼人, 狼人]
+night_order: [dream, wolf_knife, witch, seer]

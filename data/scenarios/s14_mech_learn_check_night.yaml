@@ -1,0 +1,8 @@
+id: s14_mech_learn_check_night
+title: 机械狼学通灵师次夜查验
+board: mech
+seed: 1
+roles: {2: 机械狼, 3: 通灵师}
+state: {day: 2, mech_learned: 通灵师, mech_learn_night: 1}
+expect: {night_log: [{kind: 学习验, actor: 2, result: 通灵师}]}
+purpose: 学习夜当夜不可查验、次夜起每晚验具体身份（night._medium_action）

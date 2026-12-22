@@ -1,0 +1,8 @@
+id: s19_white_wolf_king_take_target
+title: 白狼王自爆带走
+board: white_knight
+seed: 1
+roles: {7: 白狼王, 10: 村民}
+state: {day: 2}
+expect: {alive: {7: false, 10: false}, deaths: [{pid: 10, cause: 白狼王带走, actor: 7}]}
+purpose: 带走走解析层（day._try_detonate→_detonate→settle）

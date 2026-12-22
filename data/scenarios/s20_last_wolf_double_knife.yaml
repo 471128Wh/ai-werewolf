@@ -1,0 +1,8 @@
+id: s20_last_wolf_double_knife
+title: 最后一狼机械狼双刀
+board: mech
+seed: 1
+roles: {2: 机械狼}
+state: {day: 3, mech_learned: 狼人, mech_learn_night: 1}
+expect: {knife_second_set: true, mech_double_used: true}
+purpose: 最后一狼独立接刀＋学狼双刀（night._last_wolf_knife；测试先把其余狼置死）

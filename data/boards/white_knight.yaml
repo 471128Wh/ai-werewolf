@@ -1,0 +1,5 @@
+id: white_knight
+name: 白狼王骑士
+gods: [预言家, 女巫, 守卫, 骑士]
+wolves: [白狼王, 狼人, 狼人, 狼人]
+night_order: [guard, wolf_knife, seer, witch]

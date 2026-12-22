@@ -1,4 +1,23 @@
+# Python
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# tool caches (G-02)
+.coverage
+.mypy_cache/
+.ruff_cache/
+
+# local secrets & runtime
 .env
 *.tmp
+data/*.json
+tests/cassettes/
+tests/golden/
+
+# extraction copies (originals tracked in docs/batches)
+docs/packages/

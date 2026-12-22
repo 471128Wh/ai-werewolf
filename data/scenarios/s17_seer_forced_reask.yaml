@@ -1,0 +1,8 @@
+id: s17_seer_forced_reask
+title: 强制行动解析失败重问
+board: classic
+seed: 1
+roles: {1: 预言家}
+state: {day: 1}
+expect: {invalid_targets: {1: 2}, schema_reject_count: 2}
+purpose: 预言家两次"99号"→重问一次→计 2 且记 schema_reject（night._pick_target）

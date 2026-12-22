@@ -1,0 +1,5 @@
+id: gargoyle
+name: 石像鬼守墓人
+gods: [预言家, 女巫, 猎人, 守墓人]
+wolves: [石像鬼, 狼人, 狼人, 狼人]
+night_order: [gargoyle, wolf_knife, seer, witch, gravekeeper]

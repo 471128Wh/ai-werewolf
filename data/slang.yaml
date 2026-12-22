@@ -1,0 +1,26 @@
+# 黑话词典（C22-09）：进四闸的守卫数据——发言黑话条数按人设熟练度限额（熟练度∈[0,1]）；词典缺→不约束。
+# thresholds：≤0.3 新手 0 条／≤0.7 熟练 1 条／>0.7 老手 2 条（engine/rules.slang_budget）。
+version: v22.0-snap-007
+thresholds: [0.3, 0.7]
+max_per_speech: {新手: 0, 熟练: 1, 老手: 2}
+terms:
+  - {term: 金水, meaning: 预言家验为好人, risk: low}
+  - {term: 查杀, meaning: 预言家验为狼, risk: low}
+  - {term: 银水, meaning: 女巫救过的人, risk: low}
+  - {term: 悍跳, meaning: 狼冒充神职, risk: mid}
+  - {term: 倒钩, meaning: 狼踩队友换信任, risk: mid}
+  - {term: 冲锋, meaning: 带节奏强推一人, risk: mid}
+  - {term: 深水, meaning: 潜伏少发言, risk: mid}
+  - {term: 划水, meaning: 不发言不站边, risk: low}
+  - {term: 撕徽, meaning: 警徽作废不移交, risk: low}
+  - {term: 警徽流, meaning: 警徽移交顺序, risk: low}
+  - {term: 归票, meaning: 警长号召全场投同一人, risk: low}
+  - {term: 冲票, meaning: 不跟归票改投他人, risk: low}
+  - {term: 保票, meaning: 为被归票者辩护改投, risk: low}
+  - {term: 互不知晓者, meaning: 机械狼/石像鬼——不知队友, risk: low}
+  - {term: 屠边, meaning: 神职或平民一边全灭, risk: low}
+  - {term: 屠民, meaning: 平民全灭, risk: low}
+  - {term: 表水, meaning: 自证好人无新信息, risk: low}
+  - {term: 站边, meaning: 公开支持某方, risk: low}
+  - {term: 对跳, meaning: 两人同报一神职, risk: low}
+  - {term: 抗推, meaning: 被归票仍坚持不投, risk: low}
