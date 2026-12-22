@@ -16,6 +16,7 @@ import json
 import math
 import pathlib
 import re
+import config
 from dataclasses import asdict, dataclass, field
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STORE_PATH = ROOT / "data" / "lessons.json"
@@ -227,7 +228,7 @@ def add_from_human(store: LessonStore, g, human_pid: int) -> list:
         if v.get("kind") != "放逐":
             continue
         t = (v.get("ballots") or {}).get(human_pid)
-        if t is not None and roles.get(t) in config.WOLF_ROLE_NAMES if False else (t is not None and roles.get(t) in __import__("config").WOLF_ROLE_NAMES):
+        if t is not None and roles.get(t) in config.WOLF_ROLE_NAMES:
             for p in g.players:
                 per = g.personas.get(p.id) or {}
                 if per.get("name"):

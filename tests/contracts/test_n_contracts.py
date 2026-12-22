@@ -11,7 +11,7 @@ from agents import llm, prompts, decisions
 from engine import timeline, replay, export as exporter, profiles, coach, counterfactual, debug as debugkit
 from engine import workshop, scenarios, cost, commentary, judge, invariants
 import config
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import scripts.selfplay as selfplay  # noqa: E402
 def api(obj, *names):
