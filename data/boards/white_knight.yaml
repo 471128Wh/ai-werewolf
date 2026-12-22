@@ -3,3 +3,4 @@ name: 白狼王骑士
 gods: [预言家, 女巫, 守卫, 骑士]
 wolves: [白狼王, 狼人, 狼人, 狼人]
 night_order: [guard, wolf_knife, seer, witch]
+spec: "夜晚按 night_order 顺序行动；白天 发言→投票→放逐；角色以 gods/wolves 为准"

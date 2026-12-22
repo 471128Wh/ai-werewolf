@@ -107,12 +107,13 @@ def best_of(candidates: list, score_fn) -> tuple:
     scored = sorted(((c, float(score_fn(c))) for c in cands), key=lambda t: -t[1])
     top = scored[0][1]
     ties = [c for c, s in scored if s == top]
+    best = scored[0][0]
     if len(ties) > 1:
         def sim(c):
-            return max(self_similarity(c, o) for o in cands if o != c)
+            return max((self_similarity(c, o) for o in cands if o != c), default=0.0)
         ties.sort(key=sim)
         best = ties[0]
-    sim = max(self_similarity(best, o) for o in cands if o != best) if len(cands) > 1 else 0.0
+    sim = max((self_similarity(best, o) for o in cands if o != best), default=0.0)
     return best, float(score_fn(best)), sim
 
 

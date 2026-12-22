@@ -28,7 +28,7 @@ def self_similarity(texts: list) -> float:
     if len(ts) < 2:
         return 0.0
     bs = [_bigrams(t) for t in ts]
-    return max(round(len(a & b) / len(a | b), 3) for i, a in enumerate(bs) for b in bs[i + 1:] if (a or b))
+    return max((round(len(a & b) / len(a | b), 3) for i, a in enumerate(bs) for b in bs[i + 1:] if (a or b)), default=0.0)
 
 
 def human_likeness(text: str) -> float:

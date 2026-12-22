@@ -108,12 +108,18 @@ def _normalize_action(d):
     return f"{tgt_s}号" if tgt_s else None
 
 
+def set_phase(phase: str) -> None:
+    'A22-02：分相位成本账本上下文（ports 经注入通道调用；engine 不 import agents）。'
+    from agents import llm
+    llm.set_phase(phase)
+
+
 def fallback_speech(g, p):
     checks = [e for e in g["night_log"] if e.get("kind") == "验" and e.get("actor") == p.id]
     if p.role == "预言家" and checks:
         e = checks[-1]
-        return f"我是{p['id']}号，预言家。第{e['night']}夜验的{e['target']}号，{e['result']}，请大家记好这条信息。"
-    return f"我是{p['id']}号，这轮先表水：我暂时没有新信息，票跟我发言里说的走。"
+        return f"我是{p.id}号，预言家。第{e['night']}夜验的{e['target']}号，{e['result']}，请大家记好这条信息。"
+    return f"我是{p.id}号，这轮先表水：我暂时没有新信息，票跟我发言里说的走。"
 
 
 def ai_speech(g, p, phase="发言", prev=None, prev2=None):

@@ -67,9 +67,15 @@ def parser():
     return actions.current_parser()
 
 
+def _set_phase(phase: str) -> None:
+    'A22-02：相位成本账本上下文——经注入的决策器设置（有则设，无则略；engine 不 import agents）。'
+    fn = getattr(get(), 'set_phase', None)
+    if callable(fn):
+        fn(phase)
+
+
 def ask_decide(g, p, phase, extra_task="", temperature=None, max_tokens=None):
-    from agents import llm
-    llm.set_phase(phase)  # A22-02：分相位成本账本上下文（不改任何既有签名）
+    _set_phase(phase) # A22-02：相位成本账本上下文（经注入决策器；engine 不 import agents）
     return get().ai_decide(g, p, phase, extra_task=extra_task, temperature=temperature, max_tokens=max_tokens)
 
 
@@ -88,8 +94,7 @@ def ask_many(g, actors: list, phase: str, task_fn: Callable, temperature: float 
 
 
 def ask_speech(g, p, phase="发言", prev=None, prev2=None):
-    from agents import llm
-    llm.set_phase(phase)
+    _set_phase(phase) # A22-02：相位成本账本上下文（经注入决策器；engine 不 import agents）
     return get().ai_speech(g, p, phase=phase, prev=prev, prev2=prev2)
 
 

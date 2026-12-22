@@ -43,7 +43,8 @@ AUDIT_LOG: list = []
 
 def _v_skeleton(text, ctx) -> list:
     from engine import speech_rules
-    return list(speech_rules.check_speech(text))
+    # 结构（缺段/超段）交 D-05 重写闸，不进注册表命中；此处只判禁忌（数值/元描述/场外/科技）。
+    return [v for v in speech_rules.check_speech(text) if not v.startswith(('缺段', '超过三段'))]
 
 
 def _v_own_facts(text, ctx) -> list:
@@ -112,7 +113,10 @@ def _f_rewrite_consistent(text, hits, ctx) -> str:
 
 
 def _f_strip_private(text, hits, ctx) -> str:
-    return _drop_hits(text, [h.split("——")[0] for h in hits])
+    # audit 命中形如 leak:teammates:你的队友：3号——说明：取泄露短语本体（第二个半角冒号后、破折号前），按句删除。
+    keys = [re.escape(h.split('——')[0].split(':', 2)[-1][:12]) for h in hits if h]
+    out = ''.join(s for s in _split_sent(text) if not any(k and re.search(k, s) for k in keys))
+    return out or text
 
 
 def _f_mark_guess(text, hits, ctx) -> str:

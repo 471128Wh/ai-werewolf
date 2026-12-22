@@ -7,7 +7,7 @@ import comm as comm_mod
 import web.app as W
 from util import make_game
 from engine import timeline, replay, commentary, counterfactual, glog
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 def _ready(monkeypatch, tmp_path):
     from engine import database as DB
     monkeypatch.setattr(DB, "DB_PATH", tmp_path / "database.json")

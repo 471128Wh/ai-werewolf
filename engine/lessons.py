@@ -136,7 +136,7 @@ class LessonStore:
                 n += 1
         return n
 
-    def consolidate(self, min_n: int = MIN_EVIDENCE) -> list:
+    def consolidate(self, min_n: int = HARD_EVIDENCE_MIN) -> list:
         """巩固：同条件被验证 ≥ min_n 次（或跨 ≥2 来源）→ validated（候选晋升硬规矩见 rules_registry.four_checks）。"""
         out = []
         for x in self.lessons:
@@ -172,8 +172,8 @@ def similar_cases(store: LessonStore, board_id: str, day: int, top_k: int = TOP_
 
 
 def few_shot_from_cases(cases: list, k: int = TOP_K) -> str:
-    """Top-3 few-shot：按案例给一句"当时→做法→结果"。"""
-    rows = [f"{x.condition}→{x.action}→{x.outcome}" for x in cases[:k]]
+    """Top-3 few-shot：按案例给一句"当时→做法"（结果不进提示，≤3 箭头）。"""
+    rows = [f"{x.condition}→{x.action}" for x in cases[:k]]
     return "【相似局面参考（只作先验）】" + "；".join(rows) if rows else ""
 
 

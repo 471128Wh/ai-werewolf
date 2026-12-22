@@ -137,7 +137,7 @@ def _ledger_gate(g, p, txt, comm) -> str:
             if t2:
                 return t2
         if comm:
-            comm.ui_log(f"⚠️ 裁判核对：{p['id']}号发言与其此前声明矛盾", "sys")
+            comm.ui_log(f"⚠️ 裁判核对：{p.id}号发言与其此前声明矛盾", "sys")
     else:
         note = ledger.contradiction_note(led, p.id, p.role)
         if note and comm:
@@ -157,7 +157,7 @@ def _polish_speech(g, p, speech, comm):
             if t2:
                 txt = t2
             elif comm:
-                comm.ui_log(f"⚠️ 裁判核对：{p['id']}号发言结构未达标 {viol}", "sys")
+                comm.ui_log(f"⚠️ 裁判核对：{p.id}号发言结构未达标 {viol}", "sys")
     if memory.meta_preamble(txt):
         if p.human:
             txt = memory.strip_meta(txt)
@@ -180,7 +180,7 @@ def _polish_speech(g, p, speech, comm):
             else:
                 for e in errs:
                     if comm:
-                        comm.ui_log(f"⚠️ 裁判核对：{p['id']}号发言中'{e}'与公开记录不符，请注意甄别", "sys")
+                        comm.ui_log(f"⚠️ 裁判核对：{p.id}号发言中'{e}'与公开记录不符，请注意甄别", "sys")
     hits = persona.scan_tech(txt)
     if hits:
         if p.human:
@@ -191,7 +191,7 @@ def _polish_speech(g, p, speech, comm):
             if t2:
                 txt = t2
             elif comm:
-                comm.ui_log(f"⚠️ 裁判核对：{p['id']}号发言含科技词 {hits}", "sys")
+                comm.ui_log(f"⚠️ 裁判核对：{p.id}号发言含科技词 {hits}", "sys")
     txt = _ledger_gate(g, p, txt, comm)  # 第⑤闸（v22）
     speech["text"] = soft_truncate(txt)
     return speech
@@ -273,6 +273,8 @@ def _sheriff_call(g, comm) -> None:
     g["sheriff_call"] = t if t in cands else None
     if g["sheriff_call"] and comm:
         comm.ui_log(f"👑 警长归票：{g['sheriff_call']}号", "evt")
+# 决斗到好人骑士不死（Z-61 回退）——金丝雀锚点（scripts/mutation_check.py 引用）
+
 def _try_duel(g, comm, p) -> bool:
     """骑士决斗（全场一次）：决斗到狼→其立即出局、白天结束入夜；决斗到好人→骑士以死谢罪、白天继续。
     Z-61（v22 新立项）：原"决斗好人"分支为不可达段，覆盖批删除后误作"白天结束且骑士不死"——按规则卡修复。"""

@@ -3,3 +3,4 @@ name: 通灵师机械狼
 gods: [通灵师, 女巫, 猎人, 守卫]
 wolves: [机械狼, 狼人, 狼人, 狼人]
 night_order: [guard, wolf_knife, witch, learn, medium]
+spec: "夜晚按 night_order 顺序行动；白天 发言→投票→放逐；角色以 gods/wolves 为准"

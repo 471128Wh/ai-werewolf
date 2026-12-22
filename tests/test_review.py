@@ -140,7 +140,7 @@ def test_a02_archive_view_json_dumps():
     a = _archive()
     a.deaths.append(Death(day=1, pid=3, cause="夜刀", role="村民"))
     a.votes.append(Vote(day=1, kind="放逐", ballots={1: 2}, tally="2号"))
-    json.dumps(scoring.archive_view(a), ensure_ascii=False)  # 不抛即通过
+    assert json.dumps(scoring.archive_view(a), ensure_ascii=False)  # 不抛且非空即通过
 def test_a02_ask_ballot_dump_error_abstains():
     """A-02 涟漪（1d-02）：档案不可序列化时 ask_ballot 按解析失败弃权，不抛。"""
     from engine.records import Death

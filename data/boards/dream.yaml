@@ -3,3 +3,4 @@ name: 摄梦人狼王
 gods: [预言家, 女巫, 猎人, 摄梦人]
 wolves: [狼王, 狼人, 狼人, 狼人]
 night_order: [dream, wolf_knife, witch, seer]
+spec: "夜晚按 night_order 顺序行动；白天 发言→投票→放逐；角色以 gods/wolves 为准"

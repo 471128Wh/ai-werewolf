@@ -3,3 +3,4 @@ name: 梦魇守卫
 gods: [预言家, 女巫, 猎人, 守卫]
 wolves: [梦魇, 狼人, 狼人, 狼人]
 night_order: [nightmare, guard, wolf_knife, seer, witch]
+spec: "夜晚按 night_order 顺序行动；白天 发言→投票→放逐；角色以 gods/wolves 为准"

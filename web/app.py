@@ -353,7 +353,7 @@ def rules_page():
 def api_coach():
     """N22-09 复盘教练：3–5 条；预算上限；COACH_ON 默认关→跳过。"""
     if not COACH_ON:
-        return jsonify({"coach": "disabled"})
+        return jsonify({"coach": []})
     ask, _ = ports.review_channels()
     result = (GAME.get("review") if GAME is not None else None) or {}
     if not ask or not result.get("ok"):

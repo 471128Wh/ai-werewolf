@@ -143,7 +143,7 @@ def test_r2204_import_graph_edges():
     assert any(d == "engine" for mod, deps in g.items() if mod.startswith("agents.") for d in deps)
     assert all(d not in ("agents", "web", "scripts") for mod, deps in g.items() if mod.startswith("engine.") for d in deps)
     pt = path_table()
-    assert any("engine/day.py" in k for k in pt) and any("web/app.py" in k for k in pt)
+    assert any("engine/day.py" in k.replace("\\", "/") for k in pt) and any("web/app.py" in k.replace("\\", "/") for k in pt)
     assert check(False) == []
 
 

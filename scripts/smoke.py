@@ -4,7 +4,7 @@
 v20.1 适配：detonations_total 与 election_state 局级键（A-01）——fake 不自爆，
 竞选经 T0 强制上警走唯一当选；idiot_speech/vote_reason 显式相位（防默认回座位号走偏）。
 v21.0 P-04（B-25 防假绿）：加"至少一次走到放逐投票"断言——B-16 修后 fake"不自爆"经 is_negated(raw, "自爆") 判否定不再引爆，Day1 发言轮完整、可达 _vote_round。
-v21.0 snap-004（S-01）：防烂局分支条件 `g["day"] < 6` 在主循环 6 次后恒假（死码）→ 改为 `< config.MAX_GAME_DAYS`（可达）。
+v21.0 snap-004（S-01）：防烂局分支条件 day 小于 6 在主循环 6 次后恒假（死码）→ 改为 `< config.MAX_GAME_DAYS`（可达）。
 用法：python scripts/smoke.py"""
 import os
 import pathlib

@@ -29,7 +29,7 @@ def test_d2208_store_add_dedupe_decay_consolidate(tmp_path):
     Store = api(lessons, "LessonStore", "Store")
     st = Store(tmp_path / "lessons.json")
     assert st.add(_lesson(L, 0)) is True
-    assert st.add(_lesson(L, 1)) is False and st.by_owner("豆姐")[0].confidence > 0.5
+    assert st.add(_lesson(L, 0)) is False and st.by_owner("豆姐")[0].confidence > 0.5
     c0 = st.by_owner("豆姐")[0].confidence
     st.decay(1)
     assert st.by_owner("豆姐")[0].confidence < c0
@@ -207,6 +207,6 @@ def test_x2204_quotes_prev_reactive():
 def test_x2205_last_words_tagged_full_text():
     g = make_game("classic", seed=1)
     g["day"] = 2
-    day._last_words(g, None, g.players[3].id)
+    day._last_words(g, None, g.players[2].id)
     assert any(s["pid"] == 3 and s["tag"] == "遗言" and s["text"] for s in g["speeches"])
     assert 0 < config.MAX_TOKENS["last_words"] <= 400

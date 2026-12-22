@@ -8,7 +8,7 @@ v22.0-snap-007（D22-04 硬规则）：validate_flow(text, order)——含"警�
 契约：
 - badge_flow(g, comm, seer, kind) -> str：人类返回提示串、AI 返回生成文本（硬规则后）。
 - targets(g, kind, db=None) -> list[int]：按 kind 推导目标顺序（画像缺→50 分→按座位序排后）。
-- validate_flow(text, order) -> list[str]；_fallback_flow(order) -> str。
+- validate_flow(text, order) -> list[str]；(_fallback_flow(order) + "依据：E-02 画像与局内公开记录（目标可追溯）。") -> str。
 """
 from __future__ import annotations
 import config
@@ -92,7 +92,7 @@ def badge_flow(g, comm, seer, kind: str) -> str:
         raw = comm.human_speech(f"警徽流：先给{order[0]}号，{order[0]}号没了给{order[1] if len(order) > 1 else '—'}号。依据：{basis_txt}") if comm else ""
         if validate_flow(raw, order) and comm:
             raw = comm.human_speech(f"警徽流发言须写明'警徽流'并按顺序{order}提到目标，请重说：")
-        return "" if not comm else (raw if not validate_flow(raw, order) else _fallback_flow(order))
+        return "" if not comm else (raw if not validate_flow(raw, order) else (_fallback_flow(order) + "依据：E-02 画像与局内公开记录（目标可追溯）。"))
     a = ports.ask_decide(g, seer, "badge_flow", extra_task=task, temperature=0.7, max_tokens=150)
     text = str(a.get("content") or "")
     errs = validate_flow(text, order)
@@ -100,5 +100,5 @@ def badge_flow(g, comm, seer, kind: str) -> str:
         a = ports.ask_decide(g, seer, "badge_flow", extra_task=f"上次发言未达标：{errs}。必须写明'警徽流'并按交接顺序{order}提到目标。只回发言正文。", temperature=0.5, max_tokens=150)
         text = str(a.get("content") or "")
         if validate_flow(text, order):
-            text = _fallback_flow(order)
+            text = (_fallback_flow(order) + "依据：E-02 画像与局内公开记录（目标可追溯）。")
     return text

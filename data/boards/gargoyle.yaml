@@ -3,3 +3,4 @@ name: 石像鬼守墓人
 gods: [预言家, 女巫, 猎人, 守墓人]
 wolves: [石像鬼, 狼人, 狼人, 狼人]
 night_order: [gargoyle, wolf_knife, seer, witch, gravekeeper]
+spec: "夜晚按 night_order 顺序行动；白天 发言→投票→放逐；角色以 gods/wolves 为准"
