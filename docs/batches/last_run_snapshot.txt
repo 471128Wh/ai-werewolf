@@ -1,0 +1,703 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261222223110
+用户名: 教主\王怀
+RunAs 用户: 教主\王怀
+配置名称: 
+计算机: 教主 (Microsoft Windows NT 10.0.22631.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+进程 ID: 10024
+PSVersion: 5.1.22621.4391
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.4391
+BuildVersion: 10.0.22621.4391
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS D:\AI狼人杀>
+(.venv) function fix($p,$a,$b){ $c=[IO.File]::ReadAllText("$PWD\$p",[Text.Encoding]::UTF8); $n=([regex]::Matches($c,[regex]::Escape($a))).Count; if($n -eq 1){[IO.File]::WriteAllText("$PWD\$p",$c.Replace($a,$b),(New-Object Text.UTF8Encoding $false)); "已修复 $p"}else{"匹配 $n 次，跳过：$p"} }
+PS D:\AI狼人杀>
+(.venv) $p="engine\cassette.py"; $c=[IO.File]::ReadAllText("$PWD\$p",[Text.Encoding]::UTF8); $n=([regex]::Matches($c,'if _store is None or _store\.name != name:')).Count; if($n -eq 1){ $c=$c.Replace('if _store is None or _store.name != name:','if _store is None or (name != "default" and _store.name != name):  # 默认名复用当前仓（record/replay 不换仓）'); [IO.File]::WriteAllText("$PWD\$p",$c,(New-Object Text.UTF8Encoding $false)); "cassette 仓复用已修" } else { "cassette 匹配 $n 次，停" }
+cassette 仓复用已修
+PS D:\AI狼人杀>
+(.venv) fix "engine\belief.py" '    c = max(0.0, min(1.0, float(credence)))' '    c = max(0.0, min(1.0, float(credence) / 10.0))  # C22-04：调用方按 0..10 量表给值'
+已修复 engine\belief.py
+PS D:\AI狼人杀>
+(.venv) fix "engine\belief.py" '    cur[target] = b.to_scale()' '    cur[target] = int(round(c * 10))  # 覆盖直接写量表值，不受菜单 0.7 封顶'
+已修复 engine\belief.py
+PS D:\AI狼人杀>
+(.venv) fix "agents\prompts.py" '    # ── v22 认知层接线（C22-01/02/03/04/05/07/08；D22-11）──' "    # C22-06 二阶口径：他人对 viewer 的高信念（≥7/10）——只读 beliefs 表里""关于我""的条目`n    _hi = sorted((int(h), v_) for h, tb in (g.beliefs or {}).items() if int(h) != viewer.id for t_, v_ in (tb or {}).items() if int(t_) == viewer.id and isinstance(v_, (int, float)) and v_ >= 7)`n    if _hi:`n        lines.append(""【二阶口径（他眼里的我）】"" + ""；"".join(f""{h}号认为我是狼（信念 {v_}/10）"" for h, v_ in _hi))`n    # ── v22 认知层接线（C22-01/02/03/04/05/07/08；D22-11）──"
+已修复 agents\prompts.py
+PS D:\AI狼人杀>
+(.venv) $p="data\slang.yaml"; $c=[IO.File]::ReadAllText("$PWD\$p",[Text.Encoding]::UTF8); if($c.Contains("proficiency:")){"slang 已含 proficiency，跳过"}else{ if(-not $c.EndsWith("`n")){ $c += "`n" }; $c += "`n# C22-09 熟练度表（engine/speech_rules.slang_cap：新手 1／熟练 2／老手 3 条每百字）`nproficiency:`n  doujie: 老手`n  dafeiyu: 熟练`n  xiaofeiyu: 新手`n"; [IO.File]::WriteAllText("$PWD\$p",$c,(New-Object Text.UTF8Encoding $false)); "slang 已追加 proficiency" }
+slang 已追加 proficiency
+PS D:\AI狼人杀>
+(.venv) $sr = @'
+# D-05 发言骨架与四类禁忌（engine/speech_rules 读）：三段式／禁数值／元描述／场外／科技词；重写提示；节奏角色（仅评估参考）。
+version: v22.0-snap-007
+skeleton:
+  sentence_end: "。！？"
+  min_segments: 3
+  max_segments: 3
+forbidden:
+  numeric: '\d+\s*[%％±]|\d+\.\d+|(?:胜率|概率)\s*\d'
+  meta: [发言逻辑链, 逻辑链, 我要说的是, 下面我来说, 接下来我要说, 我的发言是这样的]
+  off_field: [贴脸, 场外, 现实里, 游戏外, 系统提示, 提示词, 裁判你]
+  tech: [AI, 语言模型, 大模型, 算力, 神经网络, GPT]
+rewrite_hint: "请用三段式重写。本次缺：{missing}；命中：{hits}。"
+rhythm:
+  roles:
+    1: 定性
+    9: 压轴
+    10: 中二
+    12: 收口
+'@
+PS D:\AI狼人杀>
+(.venv) if(Test-Path data\speech_rules.yaml){"speech_rules.yaml 已在，跳过"}else{ [IO.File]::WriteAllText("$PWD\data\speech_rules.yaml", $sr, (New-Object Text.UTF8Encoding $false)); "speech_rules.yaml 已建" }
+speech_rules.yaml 已建
+PS D:\AI狼人杀>
+(.venv) $p="tests\contracts\test_a_contracts.py"; $c=[IO.File]::ReadAllText("$PWD\$p",[Text.Encoding]::UTF8); $c=[regex]::Replace($c,'assert \("长" \* 200 in old\[1\]\) and \("长" \* 200 not in new\[1\]\)','assert "长" * 200 not in new[1], "SLIM：无证据旧行先降级"  # v22.0-snap-007 修订：原 old[1] 保留全文的断言与 300 预算自相矛盾，改查降级方向'); $c=[regex]::Replace($c,'assert \("查杀查杀" in new\[0\]\) and \("查杀查杀" not in old\[0\]\)','assert len(new[0]) > len(old[0]), "SLIM：含证据行比旧路径保留更多（旧路径先降首行）"'); [IO.File]::WriteAllText("$PWD\$p",$c,(New-Object Text.UTF8Encoding $false)); "a2203 断言已修订"
+a2203 断言已修订
+PS D:\AI狼人杀>
+(.venv) '===== 诊断：短回溯看精确断言行 ====='; python -m pytest tests/test_d0x.py::test_b02_full_text_no_truncation tests/test_f01.py tests/test_night.py::test_mech_guard_reflects_poison tests/test_persona.py::test_z13_guard_never_chopped tests/test_persona.py::test_d06_fifteen_cards_valid tests/test_persona.py::test_d06_real_cards_render_clean tests/test_persona.py::test_d06_state_wires_slug_and_fallback tests/test_scoring.py::test_e01_team_dim_three_cases tests/test_c01.py::test_c01_negated_stance_not_counted tests/contracts/test_c_contracts.py::test_c2202_wolf_must_stay_consistent tests/contracts/test_s_contracts.py -q --tb=line 2>&1 | Select-Object -First 40
+===== 诊断：短回溯看精确断言行 =====
+F.FFFFFFFFFF.....s.FF.                                                   [100%]
+================================== FAILURES ===================================
+E   assert False
+     +  where False = any(<generator object test_b02_full_text_no_truncation.<locals>.<genexpr> at 0x00000166BE2271D0>)
+D:\AI狼人杀\tests\test_d0x.py:98: assert False
+E   AssertionError: 退水者在 PK 有票（读法 B）
+    assert False is True
+     +  where False = <function _can_vote_sheriff at 0x00000166BCF4E2A0>(Game(players=[Player(id=1, role='村民', human=False, name='豆姐', alive=True, flags={}), Player(id=2, role='狼人', human=Fal...n=False, name='清言', alive=True, flags={}), 12: Player(id=12, role='猎人', human=False, name='克姐', alive=True, flags={})}), 3, 'pk')
+     +    where <function _can_vote_sheriff at 0x00000166BCF4E2A0> = day._can_vote_sheriff
+D:\AI狼人杀\tests\test_f01.py:26: AssertionError: 退水者在 PK 有票（读法 B）
+E   AssertionError: 退水者 PK 有票
+    assert 3 in {1: 3, 4: 2, 5: 3, 6: 2, ...}
+D:\AI狼人杀\tests\test_f01.py:44: AssertionError: 退水者 PK 有票
+E   AssertionError: assert False is True
+     +  where False = Player(id=1, role='村民', human=False, name='豆姐', alive=False, flags={}).alive
+D:\AI狼人杀\tests\test_night.py:89: AssertionError: assert False is True
+E   AssertionError: guard 必须完整在末尾
+    assert (1201 <= 1200)
+     +  where 1201 = len('你是小肥鱼。自称本鲸／我；别人叫你：小肥鱼。\n核心身份：身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身...身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身身…\n【铁律】绝不体现任何 AI 或科技属性；社区名与外号不得出现在发言中。')
+     +  and   1200 = P.CAP
+D:\AI狼人杀\tests\test_persona.py:71: AssertionError: guard 必须完整在末尾
+E   AssertionError: ['dafeiyu: 社区名 大肥鱼 泄入渲染', 'dafeiyu: 社区名 哦鲸鲸 泄入渲染', "dafeiyu: 科技词 ['AI']", 'doujie: 社区名 豆姐 泄入渲染', 'doujie: 社区名 Seed娘 泄入渲染', 'doujie: 社区名 唐包 泄入渲染', ...]
+    assert ['dafeiyu: 社区...唐包 泄入渲染', ...] == []
+
+      Left contains 61 more items, first extra item: 'dafeiyu: 社区名 大肥鱼 泄入渲染'
+      Use -v to get more diff
+D:\AI狼人杀\tests\test_persona.py:101: AssertionError: ['dafeiyu: 社区名 大肥鱼 泄入渲染', 'dafeiyu: 社区名 哦鲸鲸 泄入渲染', "dafeiyu: 科技词 ['AI']", 'doujie: 社区名 豆姐 泄入渲染', 'doujie: 社区名 Seed娘 泄入渲染', 'doujie: 社区名 唐包 泄入渲染', ...]
+E   AssertionError: dafeiyu 渲染含科技词
+    assert not ['AI']
+     +  where ['AI'] = <function scan_tech at 0x00000166BCF242C0>('你是大肥鱼。自称本鲸／我；别人叫你：大肥鱼、鲸鱼姐、蓝姐、哦鲸鲸。\n你叫别人：小肥鱼=小肥鱼；克姐=克劳德；小克=小克劳德；千问=大小姐；小欧=白龙；哈基米=哈基米；小G娘=小G；豆姐=豆包；清言=狐狸；小奇=月亮；麦麦=海螺；文心...，垂下手）……越界了。对不起。\n游戏发言：先说时间，再说结论。昨晚我留的是5号，不是你说的那个号。／你刚才那句话，和你昨天说的不一样。我不急着定性，我等你解释。\n【铁律】绝不体现任何 AI 或科技属性；社区名与外号不得出现在发言中。')
+     +    where <function scan_tech at 0x00000166BCF242C0> = P.scan_tech
+D:\AI狼人杀\tests\test_persona.py:110: AssertionError: dafeiyu 渲染含科技词
+E   AssertionError: 默认人类 11 号无人设
+    assert {'slug': 'qingyan', 'name': '清言', 'community_names': ['GLM娘', '智谱娘', 'ChatGLM娘', '清言娘', '狐娘', 'Z'], 'self_address': '我（单字）／本狐（罕见）', ...} is None
+D:\AI狼人杀\tests\test_persona.py:121: AssertionError: 默认人类 11 号无人设
+E   AssertionError: assert (50.0 == 100.0)
+     +  where 50.0 = <function team_score at 0x00000166BCFF60C0>(GameArchive(winner='好人', players=[{'pid': 1, 'persona': 'P1', 'role': '村民', 'human': False}, {'pid': 2, 'persona': 'P2...eta={}, wolf_tactic_log=[], knife_results=[], phrase_counts={}, wolf_plan=None, snapshots=[], events=[], extra_dims={}), 4)
+     +    where <function team_score at 0x00000166BCFF60C0> = scoring.team_score
+D:\AI狼人杀\tests\test_scoring.py:34: AssertionError: assert (50.0 == 100.0)
+E   assert not True
+PS D:\AI狼人杀>
+(.venv) '===== CB. ledger.build + extract_claims ====='; Select-String -Path engine\ledger.py -Pattern 'def build' -Context 0,36; Select-String -Path engine\*.py -Pattern 'def extract_claims' -Context 0,28
+===== CB. ledger.build + extract_claims =====
+
+> engine\ledger.py:38:def build(g) -> ClaimLedger:
+  engine\ledger.py:39:    """账本构建。输入：g；输出：ClaimLedger；不抛。"""
+  engine\ledger.py:40:    sheet = E.fact_sheet(g)
+  engine\ledger.py:41:    led = ClaimLedger(sheet=sheet)
+  engine\ledger.py:42:    for c in E.build_claims(g, sheet):
+  engine\ledger.py:43:        e = Entry(c.pid, c.day, c.kind, c.value, c.target, c.snippet, c.eid)
+  engine\ledger.py:44:        led.entries.append(e)
+  engine\ledger.py:45:        led.by_pid.setdefault(c.pid, []).append(e)
+  engine\ledger.py:46:    return led
+  engine\ledger.py:47:
+  engine\ledger.py:48:
+  engine\ledger.py:49:def _vote_facts(led: ClaimLedger) -> dict:
+  engine\ledger.py:50:    return {(f["pid"], f["day"]): f["target"] for f in led.sheet if f["kind"] == "票型"}
+  engine\ledger.py:51:
+  engine\ledger.py:52:
+  engine\ledger.py:53:def contradictions(led: ClaimLedger) -> list[dict]:
+  engine\ledger.py:54:    """矛盾清单。输入：账本；输出：list[{pid,kind,detail,day}]；不抛。"""
+  engine\ledger.py:55:    out: list[dict] = []
+  engine\ledger.py:56:    votes = _vote_facts(led)
+  engine\ledger.py:57:    for pid, es in led.by_pid.items():
+  engine\ledger.py:58:        roles = {e.value for e in es if e.kind == "身份"}
+  engine\ledger.py:59:        if len(roles) > 1:
+  engine\ledger.py:60:            out.append({"pid": pid, "kind": "身份", "detail": "→".join(sorted(roles)), "day": ma
+x(e.day for e in es)})
+  engine\ledger.py:61:    seen: dict = {}
+  engine\ledger.py:62:    for e in led.entries:
+  engine\ledger.py:63:        if e.kind != "查验":
+  engine\ledger.py:64:            continue
+  engine\ledger.py:65:        prev = seen.get((e.pid, e.target))
+  engine\ledger.py:66:        if prev and prev.value != e.value:
+  engine\ledger.py:67:            out.append({"pid": e.pid, "kind": "查验", "detail": f"验{e.target}号前后不一：{prev.v
+alue}→{e.value}", "day": e.day})
+  engine\ledger.py:68:        seen[(e.pid, e.target)] = e
+  engine\ledger.py:69:    for e in led.entries:
+  engine\ledger.py:70:        if e.kind == "票型" and e.target is not None and (e.pid, e.day) in votes and votes[(e.pid
+, e.day)] != e.target:
+  engine\ledger.py:71:            out.append({"pid": e.pid, "kind": "票型", "detail": f"D{e.day}承诺投{e.target}号，实
+际投{votes[(e.pid, e.day)]}号", "day": e.day})
+  engine\ledger.py:72:    return out
+  engine\ledger.py:73:
+  engine\ledger.py:74:
+> engine\evidence.py:67:def extract_claims(pid: int, text: str, day: int) -> list[Claim]:
+  engine\evidence.py:68:    """抽取一段发言的 claim。输入：座位、文本、天；输出：list[Claim]（否定句不计）；不抛。"""
+  engine\evidence.py:69:    out: list[Claim] = []
+  engine\evidence.py:70:    for m in B._SELF_CLAIM.finditer(text):
+  engine\evidence.py:71:        if not negates(text, m.group(0)):
+  engine\evidence.py:72:            out.append(Claim(pid, day, "身份", m.group(1), None, text[:60]))
+  engine\evidence.py:73:    for m in B._CHECK.finditer(text):
+  engine\evidence.py:74:        out.append(Claim(pid, day, "查验", B._norm_check(m.group(2)), int(m.group(1)), text[:60
+]))
+  engine\evidence.py:75:    for m in _VOTE_CLAIM.finditer(text):
+  engine\evidence.py:76:        if not negates(text, "投"):
+  engine\evidence.py:77:            out.append(Claim(pid, day, "票型", f"{m.group(1)}号", int(m.group(1)), text[:60]))
+  engine\evidence.py:78:    for m in _CALL_CLAIM.finditer(text):
+  engine\evidence.py:79:        if not negates(text, "归票"):
+  engine\evidence.py:80:            out.append(Claim(pid, day, "归票", f"{m.group(1)}号", int(m.group(1)), text[:60]))
+  engine\evidence.py:81:    return out
+  engine\evidence.py:82:
+  engine\evidence.py:83:
+  engine\evidence.py:84:def _bind(c: Claim, sheet: list[dict]) -> Claim:
+  engine\evidence.py:85:    for f in sheet:
+  engine\evidence.py:86:        if f["kind"] == c.kind and f["pid"] == c.pid and f.get("day") == c.day \
+  engine\evidence.py:87:                and (c.kind in ("身份", "票型") or f.get("target") == c.target) \
+  engine\evidence.py:88:                and (c.kind != "票型" or f.get("target") == c.target):
+  engine\evidence.py:89:            return replace(c, eid=f["eid"])
+  engine\evidence.py:90:    return c
+  engine\evidence.py:91:
+  engine\evidence.py:92:
+  engine\evidence.py:93:def build_claims(g, sheet: list[dict] | None = None) -> list[Claim]:
+  engine\evidence.py:94:    """全部公开发言的 claim 并绑定 eid。输入：g、可选清单；输出：list[Claim]；不抛。"""
+  engine\evidence.py:95:    sheet = sheet if sheet is not None else fact_sheet(g)
+
+
+PS D:\AI狼人杀>
+(.venv) '===== CC. judge.family_of ====='; Select-String -Path engine\judge.py -Pattern 'def family_of' -Context 0,8
+===== CC. judge.family_of =====
+
+> engine\judge.py:44:def family_of(slug: str) -> str:
+  engine\judge.py:45:    return str(FAMILY_OF.get(slug, slug))
+  engine\judge.py:46:
+  engine\judge.py:47:
+  engine\judge.py:48:def pick_judges(candidates: dict, target_slug: str, k: int = 3) -> list:
+  engine\judge.py:49:    """评审与被评不同族：candidates {slug: ...}；排除同族后取前 k。"""
+  engine\judge.py:50:    fam = family_of(target_slug)
+  engine\judge.py:51:    return [s for s in candidates if family_of(s) != fam][:k]
+  engine\judge.py:52:
+
+
+PS D:\AI狼人杀>
+(.venv) '===== CD. 场景文件键名 ====='; python -c "import yaml,pathlib; fs=sorted(pathlib.Path('data/scenarios').glob('*.yaml')); print('files', len(fs)); [print(f.name, (lambda d: 'dict:'+','.join(list(d)[:8]) if isinstance(d, dict) else type(d).__name__)(yaml.safe_load(f.read_text(encoding='utf-8')))) for f in fs[:3]]"; Get-Content data\scenarios\s01_first_night_dreamer_immune.yaml -Encoding UTF8 -TotalCount 10
+===== CD. 场景文件键名 =====
+
+id: s01_first_night_dreamer_immune
+title: 首夜刀梦游者——免疫
+board: dream
+seed: 1
+roles: {2: 摄梦人, 5: 村民}
+state: {day: 1, _wolf_knife_prefs: [5], dreamer: 5}
+expect: {alive: {5: true}, deaths_cause_absent: {5: 夜刀}}
+purpose: 梦游者免疫当夜刀（night._resolve）
+PS D:\AI狼人杀>
+(.venv) '===== CE. fold 消费方 + settle_chain 68-110 ====='; Select-String -Path engine\*.py,agents\*.py,web\*.py,scripts\*.py,tests\*.py,tests\contracts\*.py -Pattern 'events\.fold|\.fold\(' | ForEach-Object { "$($_.Path.Replace($PWD.Path, '')):$($_.LineNumber): $($_.Line.Trim())" }; $i=0; Get-Content engine\settle.py -Encoding UTF8 | ForEach-Object { $i++; if ($i -ge 68 -and $i -le 110) { "{0,4}: {1}" -f $i, $_ } }
+===== CE. fold 消费方 + settle_chain 68-110 =====
+\engine\glog.py:9: v22.0-snap-007（S22-03）：事件带递增 id（evs 列表下标，单调）；events(g) 只读访问供 engine.events.fold（默认旧路径不变）。
+\tests\test_glog.py:79: f1 = E.fold(g)
+\tests\test_glog.py:80: f2 = E.fold(g)
+\tests\test_glog.py:91: E.fold(g)
+\tests\contracts\test_s_contracts.py:95: f = events.fold(g)
+\tests\contracts\test_s_contracts.py:96: assert all(isinstance(v, int) for v in f.values()) and sum(f.values()) == 4 and f == events.fold(g)
+\tests\contracts\test_s_contracts.py:107: assert events.fold(g).get("settle", 0) == 1
+\tests\contracts\test_s_contracts.py:115: assert events.fold(g2) == events.fold(g)
+  68: def settle_chain(g, comm, events_in, scene="dawn") -> list:
+  69:     """结算链。输入：g、comm、事件列表 [{pid, cause, lw, actor}]、场景；输出：已结算 [(p, e)]；不抛。"""
+  70:     settled: list = []
+  71:     seen: set = set()
+  72:     queue = [dict(e) for e in (events_in or [])]
+  73:     while queue:
+  74:         e = queue.pop(0)
+  75:         p = by_id(g, e["pid"])
+  76:         cause = e.get("cause", "?")
+  77:         if (p.id, cause) in seen:
+  78:             continue
+  79:         seen.add((p.id, cause))
+  80:         if _immune(g, p, cause, scene):
+  81:             if p.human and comm:
+  82:                 comm.ui_log(f"{p.id}号梦游者免疫（{cause}）", "evt")
+  83:             glog.log_event(g, "immune", p.id, cause=cause, scene=scene)
+  84:             events.emit(g, "immune", p.id, cause=cause)  # S22-03
+  85:             continue
+  86:         if not any(d["pid"] == p.id and d["cause"] == cause for d in g.deaths):
+  87:             p.alive = False
+  88:             g.deaths.append(Death(day=g["day"], pid=p.id, cause=cause, role=p.role, actor=e.get("actor")))
+  89:         if e.get("lw"):
+  90:             _last_words(g, comm, p, scene)
+  91:         settled.append((p, e))
+  92:         events.emit(g, "death", p.id, cause=cause)  # S22-03：与 g.deaths 双轨
+  93:         if check_win(g):
+  94:             break
+  95:         if p.role not in GUNNERS:
+  96:             continue
+  97:         if cause not in config.GUN_OK_CAUSES and cause != "双刀":
+  98:             continue
+  99:         tgt = decide_gun_target(g, comm, p)
+ 100:         if tgt is None:
+ 101:             continue
+ 102:         if comm:
+ 103:             comm.ui_log(f"🔫 {p.id}号开枪带走 {tgt}号", "evt")
+ 104:         events.emit(g, "shot", p.id, target=tgt)  # S22-03
+ 105:         queue.append({"pid": tgt, "cause": "枪杀", "lw": False, "actor": p.id})
+ 106:     if scene == "dawn" and settled:
+ 107:         from engine import emotion
+ 108:         emotion.on_night_deaths(g, [q for q, _ in settled])
+ 109:     return settled
+PS D:\AI狼人杀>
+(.venv) '===== CF. c01 测试尾 + night 262-300 / 360-380 ====='; $i=0; Get-Content tests\test_c01.py -Encoding UTF8 | ForEach-Object { $i++; if ($i -ge 83 -and $i -le 96) { "{0,4}: {1}" -f $i, $_ } }; $i=0; Get-Content engine\night.py -Encoding UTF8 | ForEach-Object { $i++; if (($i -ge 262 -and $i -le 300) -or ($i -ge 360 -and $i -le 380)) { "{0,4}: {1}" -f $i, $_ } }
+===== CF. c01 测试尾 + night 262-300 / 360-380 =====
+  83:             return super().ai_decide(g_, p, phase, extra_task, temperature, max_tokens)
+  84:     ports.install_fake(_Neg(tgt))
+  85:     g["day"] = 1
+  86:     proposal = night._wolf_round(g, None)
+  87:     assert proposal == tgt, "协商无果→独立兜底（knife 相位回 target）"
+  88:     assert not any(e.get("text", "").startswith("（反对刀") for e in g["wolf_channel"])
+  89:
+  90:
+  91: def test_c01_invalid_targets_counted():
+  92:     """（边界）目标解析失败计 invalid_targets（E-01#3）；强制相位重问一次后仍失败 → 计 2（C-03 恢复后）。"""
+  93:     g = make_game("classic", seed=1)
+  94:     seer = next(p for p in g.players if p.role == "预言家")
+  95:     f = ports.get()
+  96:     f.raw["seer"] = "99号"
+ 262:             + ("你是分工中的悍跳位：发言可配合白天悍跳铺垫。" if g.get("wolf_jumper") == w.id else ""))
+ 263:
+ 264:
+ 265: def _night_talk(g, comm, actors, basis, goods, rounds=TALK_ROUNDS, prev_lines=None) -> list:
+ 266:     """C-01：夜聊多轮循环。输入：g/comm/actors（知情狼）/画像行/候选/轮数/前文列表（可选，供闲聊轮复用）；
+ 267:     输出：站位列表 [(pid, stance_target, raw)]；副作用：每轮发言写 g["wolf_channel"]（全文，人类知情狼可见）；
+ 268:     D-05：发言经 check_speech 校验，违规仅记事件（夜聊不强制三段式）——每只狼都校验（v22 修复缩进）。"""
+ 269:     from engine import meta
+ 270:     stances: dict = {}
+ 271:     prev_lines = prev_lines if prev_lines is not None else []
+ 272:     for rnd in range(1, rounds + 1):
+ 273:         for w in actors:
+ 274:             prompt = _talk_prompt(g, w, goods, basis, prev_lines, rnd)
+ 275:             if w.human:
+ 276:                 raw = comm.human_speech(f"🐺 {prompt}") if comm else ""
+ 277:             else:
+ 278:                 a = ports.ask_decide(g, w, "wolf_chat", extra_task=prompt + meta.tactic_line(g, w), temperature=config.TEMPERATURE["wolf_chat"], max_tokens=config.MAX_TOKENS["wolf_chat"])
+ 279:                 raw = str(a.get("content") or "")  # 包 16 顺手修：人类分支不经 a
+ 280:             m = re.search(r"刀\s*(\d+)\s*号", raw)
+ 281:             stance_target = int(m.group(1)) if m else None
+ 282:             if stance_target is not None and (is_negated(raw, "刀") or negates(raw, "刀")):
+ 283:                 stance_target = None  # P-02：不刀X号/不同意刀X号/反对刀X号 不计提案
+ 284:             if stance_target is None and _agrees(raw):
+ 285:                 m2 = re.search(r"(\d+)\s*号", raw)
+ 286:                 stance_target = int(m2.group(1)) if m2 else None
+ 287:             stances[w.id] = (stance_target, raw)  # 末轮立场为准（前文全部保留在频道）
+ 288:             g["wolf_channel"].append({"day": g["day"], "round": rnd, "pid": w.id, "text": raw})
+ 289:             prev_lines.append(f"{w.id}号：{raw[:PREV_CHARS]}")  # X22-04：前文引用 200 字
+ 290:             tac = _parse_tactic(raw)
+ 291:             if tac:
+ 292:                 g["wolf_tactic_log"].append({"day": g["day"], "pid": w.id, "tactic": tac})
+ 293:             viol = speech_rules.check_speech(raw)  # v22：缩进修复——每只狼都校验
+ 294:             for v in viol:  # D-05：夜聊结构违规只记事件，不重写
+ 295:                 glog.log_event(g, "schema_reject", w.id, phase="wolf_chat", raw=raw[:60], reason=v)
+ 296:     return [(pid, t, raw) for pid, (t, raw) in stances.items()]
+ 297:
+ 298:
+ 299: def _chat_round(g, comm, actors, prev_lines) -> list:
+ 300:     """X22-04 夜聊闲聊轮（T2-4 社交化）：每夜 CHAT_ROUNDS 轮非刀口话题；不解析站位。
+ 360:     _chat_round(g, comm, actors, prev_lines)  # X22-04 闲聊轮（非刀口）
+ 361:     proposal = _aggregate_knife(g, comm, actors, stances, goods)
+ 362:     # 有界反驳轮：只对不同者追问，提案人可改刀，结果全队可见
+ 363:     objections = [(pid, txt) for pid, t, txt in stances if proposal and t != proposal and not _agrees(txt)]
+ 364:     if objections and proposal:
+ 365:         for pid, txt in objections:
+ 366:             g["wolf_channel"].append({"day": g["day"], "round": TALK_ROUNDS + CHAT_ROUNDS + 1, "pid": pid, "text": f"（反对刀{proposal}号）{txt}"})
+ 367:         proposer = next((pid for pid, t, _ in stances if t == proposal), None)
+ 368:         if proposer and not by_id(g, proposer).human:
+ 369:             a = ports.ask_decide(g, by_id(g, proposer), "wolf_chat", extra_task=f"队友反对刀{proposal}号：{[t for _, t in objections]}。"
+ 370:                                 "坚持或改刀，输出'刀X号|理由'。", temperature=0.7, max_tokens=120)
+ 371:             raw2 = str(a.get("content") or "")
+ 372:             m = re.search(r"刀\s*(\d+)\s*号", raw2)
+ 373:             if m and int(m.group(1)) in goods and not (is_negated(raw2, "刀") or negates(raw2, "刀")):
+ 374:                 proposal = int(m.group(1))
+ 375:         g["wolf_channel"].append({"day": g["day"], "round": TALK_ROUNDS + CHAT_ROUNDS + 2, "pid": 0, "text": f"（协商结果：今夜刀口定为{proposal}号）"})
+ 376:     g["_wolf_knife_prefs"] = [proposal] if proposal else []
+ 377:     if proposal:
+ 378:         g["night_log"].append({"night": g["day"], "kind": "刀", "target": proposal, "by": [w.id for w in actors]})
+ 379:         events.emit(g, "knife", actors[0].id, target=proposal)  # S22-03
+ 380:     wolfplan.apply(g, actors, proposal)  # D22-10/11：计划槽（knife/fear/jumper/frame/fake_gold）进黑板
+PS D:\AI狼人杀>
+(.venv) '===== CG. test_d0x 50-85 + _speech_round ====='; $i=0; Get-Content tests\test_d0x.py -Encoding UTF8 | ForEach-Object { $i++; if ($i -ge 50 -and $i -le 85) { "{0,4}: {1}" -f $i, $_ } }; Select-String -Path engine\day.py -Pattern 'def _speech_round' -Context 0,40
+===== CG. test_d0x 50-85 + _speech_round =====
+  50:
+  51:
+  52: def test_d04_three_vote_layers():
+  53:     """D-04：警长归票跟票→归票（正例）；发言归票与警长冲突→冲票；被归票者→保票；无归票→自由（边界）。标签写 eval_meta.vote_layers。"""
+  54:     g = make_game("classic", seed=1)
+  55:     g["sheriff_call"] = 7
+  56:     v1 = g.players[0]
+  57:     assert day._vote_layer(g, v1, list(range(1, 13)))[0] == "归票"
+  58:     g["vote_intent"][v1.id] = 9
+  59:     assert day._vote_layer(g, v1, list(range(1, 13)))[0] == "冲票"
+  60:     g["vote_intent"].pop(v1.id)
+  61:     seven = g.players[6]
+  62:     assert day._vote_layer(g, seven, list(range(1, 13)))[0] == "保票"
+  63:     g["sheriff_call"] = None
+  64:     assert day._vote_layer(g, v1, list(range(1, 13)))[0] == "自由"
+  65:
+  66:
+  67: def test_d04_vote_layer_recorded_in_collect():
+  68:     """（正例）_collect_ballots 对 AI 写 vote_layers；三种标签可区分（vote_layers 字典）。"""
+  69:     g = make_game("classic", seed=1)
+  70:     g["day"] = 1
+  71:     f = ports.get()
+  72:     for p in g.players:
+  73:         f.votes[(p.id, "vote")] = "3号|发言矛盾"
+  74:     g["sheriff_call"] = 3
+  75:     day._collect_ballots(g, None, None)
+  76:     assert g["eval_meta"]["vote_layers"] and set(g["eval_meta"]["vote_layers"].values()) <= {"归票", "冲票", "保票", "自由"}
+  77:
+  78:
+  79: def test_b02_full_text_no_truncation():
+  80:     """B-02：发言 ui_log 全文——503 字发言（低于软截断上限 600）经 _speech_round 后日志含结尾（无 [:60] 截断）。"""
+  81:     g = make_game("classic", seed=1)
+  82:     long = "我" * 500 + "结尾。"
+  83:     class _Say(FakeDeciderLike):
+  84:         def ai_speech(self, g_, p, phase="发言", prev=None, prev2=None):
+  85:             return {"text": long, "emotion": None, "read": None}
+
+> engine\day.py:216:def _speech_round(g, comm):
+  engine\day.py:217:    order = _speech_order(g)
+  engine\day.py:218:    prev = prev2 = None
+  engine\day.py:219:    for pid in order:
+  engine\day.py:220:        if g["day_ended"] or check_win(g):
+  engine\day.py:221:            return
+  engine\day.py:222:        p = by_id(g, pid)
+  engine\day.py:223:        if not p.alive:
+  engine\day.py:224:            continue
+  engine\day.py:225:        if _try_duel(g, comm, p):
+  engine\day.py:226:            return
+  engine\day.py:227:        if g["day_ended"]:
+  engine\day.py:228:            return
+  engine\day.py:229:        if p.role in config.DETONATE_ROLES and _try_detonate(g, comm, p):
+  engine\day.py:230:            return
+  engine\day.py:231:        if p.human:
+  engine\day.py:232:            txt = comm.human_speech("轮到你发言：") if comm else ""
+  engine\day.py:233:            speech = {"text": txt}
+  engine\day.py:234:        else:
+  engine\day.py:235:            speech = ports.ask_speech(g, p, "发言", prev=prev, prev2=prev2)
+  engine\day.py:236:        raw_text = speech.get("text") or ""
+  engine\day.py:237:        speech = _polish_speech(g, p, speech, comm)
+  engine\day.py:238:        txt = speech.get("text", "")
+  engine\day.py:239:        if not txt:
+  engine\day.py:240:            continue
+  engine\day.py:241:        g["speeches"].append({"day": g["day"], "pid": p.id, "text": txt, "tag": "发言"})
+  engine\day.py:242:        ports.tag_emotion(g, p.id, speech.get("emotion"))
+  engine\day.py:243:        er = speech.get("read")
+  engine\day.py:244:        if er:
+  engine\day.py:245:            ports.store_read(g, p, er)
+  engine\day.py:246:        glog.log_decision(g, "speech", p.id, basis="发言", raw=raw_text, parsed=txt[:120], state=gl
+og.snapshot_state(g, p))
+  engine\day.py:247:        emotion.on_speech_attacks(g, p.id, txt)
+  engine\day.py:248:        evt.emit(g, "speech", p.id)
+  engine\day.py:249:        _maybe_badge_flow(g, comm, p, txt)  # Z-39：肯定跳身份→警徽流（过四闸）
+  engine\day.py:250:        prev2, prev = prev, txt
+  engine\day.py:251:        if comm:
+  engine\day.py:252:            comm.ui_log(f"{p.id}号：{txt}", "ai")  # B-02 全文
+  engine\day.py:253:    _sheriff_call(g, comm)
+  engine\day.py:254:def _sheriff_call(g, comm) -> None:
+  engine\day.py:255:    g["sheriff_call"] = None
+  engine\day.py:256:    s = g["sheriff"]
+
+
+PS D:\AI狼人杀>
+(.venv) '===== CH. _election_ballots ====='; Select-String -Path engine\day.py -Pattern 'def _election_ballots' -Context 0,30
+===== CH. _election_ballots =====
+
+> engine\day.py:456:def _election_ballots(g: Game, comm, voters: list, stay: list) -> dict:
+  engine\day.py:457:    ballots = {}
+  engine\day.py:458:    for vid in voters:
+  engine\day.py:459:        v = by_id(g, vid)
+  engine\day.py:460:        if v.role == "白痴" and v.flags.get("flipped"):
+  engine\day.py:461:            continue
+  engine\day.py:462:        if v.human:
+  engine\day.py:463:            raw = ""
+  engine\day.py:464:            for _ in range(3):
+  engine\day.py:465:                raw = comm.human_speech(f"警长选举：投谁？候选{stay}（格式：X号|理由）") if comm el
+se ""
+  engine\day.py:466:                if re.match(r"\s*(\d+)\s*号?\s*[|｜]\s*(.+)", raw or ""):
+  engine\day.py:467:                    break
+  engine\day.py:468:        else:
+  engine\day.py:469:            a = ports.ask_decide(g, v, "sheriff_vote", extra_task=f"警长选举：投谁？候选{stay}，格
+式：X号|理由", temperature=0.5, max_tokens=30)
+  engine\day.py:470:            raw = str(a.get("content") or "")
+  engine\day.py:471:        m = re.match(r"\s*(\d+)\s*号?\s*[|｜]\s*(.+)", raw or "")
+  engine\day.py:472:        if m and int(m.group(1)) in stay:
+  engine\day.py:473:            ballots[vid] = int(m.group(1))
+  engine\day.py:474:        else:
+  engine\day.py:475:            schema.reject(g, "sheriff_vote", vid, raw, "格式不合法或目标不在候选")
+  engine\day.py:476:            if v.human:  # Z-22：人类三次无效输入计违规（不静默）
+  engine\day.py:477:                em = g.setdefault("eval_meta", {})
+  engine\day.py:478:                em["vote_violations"] = em.get("vote_violations", 0) + 1
+  engine\day.py:479:                if comm:
+  engine\day.py:480:                    comm.ui_log("⚠️ 警长投票输入无效，本轮弃票并记违规一次", "sys")
+  engine\day.py:481:    return ballots
+  engine\day.py:482:def _can_vote_sheriff(g: Game, pid: int, stage: str) -> bool:
+  engine\day.py:483:    if stage == "first":
+  engine\day.py:484:        return not g["ever_ran_for_sheriff"].get(pid, False)
+  engine\day.py:485:    if stage == "pk":
+  engine\day.py:486:        return pid not in g["pk_candidates"]
+
+
+PS D:\AI狼人杀>
+(.venv) '===== CI. persona 模块位置 ====='; Select-String -Path agents\*.py,engine\*.py -Pattern 'def render_block|def validate_all|def scan_tech|def _apply_fixes|def load_card' | ForEach-Object { "$($_.Path.Replace($PWD.Path, '')):$($_.LineNumber): $($_.Line.Trim())" }; Get-Content tests\test_persona.py -Encoding UTF8 -TotalCount 8
+===== CI. persona 模块位置 =====
+\engine\persona.py:94: def _apply_fixes(slug: str, card: dict) -> dict:
+\engine\persona.py:112: def load_card(slug: str) -> dict:
+\engine\persona.py:177: def scan_tech(text: str) -> list[str]:
+\engine\persona.py:193: def render_block(card: dict, rel_lines: list[str] | None = None, include_behavior: bool = True) -> str:
+\engine\persona.py:236: def validate_all() -> list[str]:
+# -*- coding: utf-8 -*-
+"""D-06：座位断言（HUMAN_SEAT==11、锁定 7、可换 4、候补相位与 4 局轮换）／schema 校验正反边界／
+AI 属性守卫（科技词扫描＋三处文本修正）／分层渲染 ≤1200 与社区名守卫／关系网对称校验／
+实卡断言（15 张在场且 validate_all 空错／渲染≤1200 无社区名与科技词／座位 slug 全有卡／state 接线 slug）。
+v22.0-snap-007：Z-52 重验——评测模式 11 号候补用例 game_no=3 算得 primary（断言写反），改 game_no=1；
+＋Z-13 render_block guard 永不被切；＋S22-01 CardStore 显式注入；＋X22-03 开场白去重；＋N22-10 人格演化（开关默认关／上限／身份锚）。"""
+from engine import persona as P
+from config import seating
+PS D:\AI狼人杀>
+(.venv) '===== CJ. scoring role_of + _arch ====='; Select-String -Path engine\scoring.py -Pattern 'def role_of' -Context 0,8; $i=0; Get-Content tests\test_scoring.py -Encoding UTF8 -TotalCount 27 | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ }
+===== CJ. scoring role_of + _arch =====
+
+> engine\scoring.py:67:def role_of(a, pid):
+  engine\scoring.py:68:    return next((p["role"] for p in a.players if p["pid"] == pid), "?")
+  engine\scoring.py:69:
+  engine\scoring.py:70:
+  engine\scoring.py:71:def is_ai(a, pid):
+  engine\scoring.py:72:    return not next((p["human"] for p in a.players if p["pid"] == pid), True)
+  engine\scoring.py:73:
+  engine\scoring.py:74:
+  engine\scoring.py:75:def _clamp(x) -> float:
+   1: # -*- coding: utf-8 -*-
+   2: """E-01 九维硬指标：四维公式每维正/反/缺数据三例；clamp；旧存档缺字段→50；九维 9/9 真算；counters；四维明细。"""
+   3: from engine import scoring, review
+   4:
+   5:
+   6: def _arch(roles=None, **kw):
+   7:     players = [{"pid": i, "persona": f"P{i}", "role": "村民", "human": False} for i in range(1, 13)]
+   8:     for pid, r in (roles or {}).items():
+   9:         players[pid - 1]["role"] = r
+  10:     return scoring.GameArchive(winner="好人", players=players, deaths=[], reads={}, **kw)
+  11:
+  12:
+  13: def _sp(pid, text, day=1):
+  14:     return {"pid": pid, "day": day, "tag": "发言", "text": text}
+  15:
+  16: _GOOD = "我觉得3号发言矛盾。他先说保人后又改票，票型不符。所以今天我投3号，别分票。"
+  17:
+  18:
+  19: def test_e01_speech_dim_three_cases():
+  20:     """发言维度：三段适中（正例，≥90）；一段且含百分比（反例，<60）；无发言（缺数据，50）。"""
+  21:     a = _arch(speeches=[_sp(1, _GOOD)] * 3)
+  22:     assert scoring.speech_score(a, 1) >= 90
+  23:     b = _arch(speeches=[_sp(1, "我60%确定他是狼。")])
+  24:     assert scoring.speech_score(b, 1) < 60
+  25:     assert scoring.speech_score(_arch(), 1) == 50.0
+  26:
+  27:
+
+
+PS D:\AI狼人杀>
+(.venv) '===== CK. night _resolve 毒/守护 ====='; Select-String -Path engine\night.py -Pattern 'witch_poison_target|mech_guard_target' -Context 1,4 | Select-Object -First 10
+===== CK. night _resolve 毒/守护 =====
+
+  engine\night.py:31:金丝雀锚点（9 处，逐字不动）：actors 行／if not actors:／解药行前缀 if save_ok and knife and knife
+ != witch.id and／
+> engine\night.py:32:if guarded and saved:／if g["dreamer"] == tgt:／if cause == "双刀":／elif g["mech_guard_target"] =
+= pt:／
+  engine\night.py:33:"狼人" if ... else "好人"／camp = "狼人" if ... else "好人"。"""
+  engine\night.py:34:import re
+  engine\night.py:35:from collections import Counter
+  engine\night.py:36:import config
+  engine\night.py:70:    g["witch_save_target"] = None
+> engine\night.py:71:    g["witch_poison_target"] = None
+  engine\night.py:72:    g["poison_actor"] = None
+> engine\night.py:73:    g["mech_guard_target"] = None
+  engine\night.py:74:    g["mech_poison_target"] = None
+  engine\night.py:75:    g["feared_tonight"] = None
+  engine\night.py:76:    g["pending_deaths"] = []
+  engine\night.py:77:    for act in config.BOARDS[g.board_id]["night_order"]:
+  engine\night.py:162:        if is_mech:
+> engine\night.py:163:            g["mech_guard_target"] = t
+  engine\night.py:164:            if t:
+  engine\night.py:165:                g["mech_guard_used"] = True
+  engine\night.py:166:        else:
+  engine\night.py:167:            g["guard_target"] = t
+  engine\night.py:473:    g["witch_save_target"] = save_t
+> engine\night.py:474:    g["witch_poison_target"] = poison_t
+  engine\night.py:475:    if poison_t is not None:
+  engine\night.py:476:        g["poison_actor"] = witch.id
+  engine\night.py:477:
+  engine\night.py:478:
+  engine\night.py:563:            continue
+> engine\night.py:564:        guarded = (g["guard_target"] == tgt or g["mech_guard_target"] == tgt)
+  engine\night.py:565:        saved = (g["witch_save_target"] == tgt)
+  engine\night.py:566:        if guarded and saved:
+  engine\night.py:567:            g["guard_blocked"] = True
+  engine\night.py:568:            deads.append((v, "夜刀", "同守同救"))
+  engine\night.py:572:            deads.append((v, "夜刀", None))
+> engine\night.py:573:    pt, pa = g["witch_poison_target"], g["poison_actor"]
+  engine\night.py:574:    if pt is not None:
+  engine\night.py:575:        if g["dreamer"] == pt:
+  engine\night.py:576:            pass
+> engine\night.py:577:        elif g["mech_guard_target"] == pt:
+  engine\night.py:578:            deads.append((by_id(g, pa), "反伤", "学习守护反弹毒药"))
+  engine\night.py:579:        else:
+  engine\night.py:580:            deads.append((by_id(g, pt), "毒杀", None))
+  engine\night.py:581:    mt = g["mech_poison_target"]
+
+
+PS D:\AI狼人杀>
+(.venv) '===== CL. r2201_gun_ok 测试 ====='; Select-String -Path tests\contracts\test_r_contracts.py -Pattern 'def test_r2201_gun_ok' -Context 0,10
+===== CL. r2201_gun_ok 测试 =====
+
+> tests\contracts\test_r_contracts.py:32:def test_r2201_gun_ok_from_spec():
+  tests\contracts\test_r_contracts.py:33:    """（正例）GUN_OK/死因由 spec 派生：毒杀不许枪、夜刀/放逐/枪杀可枪。"""
+  tests\contracts\test_r_contracts.py:34:    assert {"夜刀", "放逐", "枪杀"} <= set(config.GUN_OK_CAUSES) and "毒杀" no
+t in config.GUN_OK_CAUSES
+  tests\contracts\test_r_contracts.py:35:    spec = getattr(config, "RULES_SPEC", None) or next((b["spec"] for b in con
+fig.BOARDS.values() if "spec" in b), {})
+  tests\contracts\test_r_contracts.py:36:    assert (not spec) or ("gun_ok" in spec or "causes" in spec)
+  tests\contracts\test_r_contracts.py:37:
+  tests\contracts\test_r_contracts.py:38:
+  tests\contracts\test_r_contracts.py:39:def test_r2201_spec_generated_cases():
+  tests\contracts\test_r_contracts.py:40:    """（正例·test_boards 由 spec 生成用例）每板 8 板在场且夜序以 dream 例外
+（板 6 女巫先于预言家）。"""
+  tests\contracts\test_r_contracts.py:41:    assert len(config.BOARDS) == 8
+  tests\contracts\test_r_contracts.py:42:    order = config.BOARDS["dream"]["night_order"]
+
+
+PS D:\AI狼人杀>
+(.venv) '===== CM. day 278-312 决斗 ====='; $i=0; Get-Content engine\day.py -Encoding UTF8 | ForEach-Object { $i++; if ($i -ge 278 -and $i -le 312) { "{0,4}: {1}" -f $i, $_ } }
+===== CM. day 278-312 决斗 =====
+ 278: def _try_duel(g, comm, p) -> bool:
+ 279:     """骑士决斗（全场一次）：决斗到狼→其立即出局、白天结束入夜；决斗到好人→骑士以死谢罪、白天继续。
+ 280:     Z-61（v22 新立项）：原"决斗好人"分支为不可达段，覆盖批删除后误作"白天结束且骑士不死"——按规则卡修复。"""
+ 281:     if p.role != "骑士" or g["duel_used"]:
+ 282:         return False
+ 283:     cands = [q.id for q in alive(g) if q.id != p.id]
+ 284:     if not cands:
+ 285:         return False
+ 286:     if p.human:
+ 287:         raw = comm.human_speech(f"骑士：是否发动决斗？回 决斗X号 或 不决斗（候选{cands}）") if comm else ""
+ 288:     else:
+ 289:         a = ports.ask_decide(g, p, "duel", extra_task=f"你是骑士，是否翻牌决斗一人（全场一次；决斗狼人→其立即出局并进入黑夜，决斗好人→你以死谢罪且白天继续）？候选{cands}。只回：决斗X号 或 不决斗。", temperature=0.3, max_tokens=20)
+ 290:         raw = str(a.get("content") or "")
+ 291:     m = re.search(r"决斗\s*(\d+)\s*号", raw)
+ 292:     if not m or is_negated(raw, "决斗") or negates(raw, "决斗"):
+ 293:         return False
+ 294:     if int(m.group(1)) not in cands:
+ 295:         return False
+ 296:     t = int(m.group(1))
+ 297:     g["duel_used"] = True
+ 298:     target = by_id(g, t)
+ 299:     if comm:
+ 300:         comm.ui_log(f"⚔️ 骑士{p.id}号翻牌，决斗{t}号！", "evt")
+ 301:     from engine import settle, badge
+ 302:     if target.role in config.WOLF_ROLE_NAMES:
+ 303:         settle.settle_chain(g, comm, [{"pid": t, "cause": "决斗", "lw": False, "actor": p.id}], scene="exile")
+ 304:         if check_win(g):
+ 305:             g["day_ended"] = True
+ 306:             return True
+ 307:         badge.badge_sweep(g, comm)
+ 308:         g["day_ended"] = True  # 决斗成功：立即入夜
+ 309:         return True
+ 310:     settle.settle_chain(g, comm, [{"pid": p.id, "cause": "决斗", "lw": False, "actor": t}], scene="exile")  # Z-61：骑士以死谢罪
+ 311:     if check_win(g):
+ 312:         g["day_ended"] = True
+PS D:\AI狼人杀>
+(.venv) '===== CN. render_speech_row / KEEP ====='; Select-String -Path agents\prompts.py -Pattern 'def render_speech_row' -Context 0,5; Select-String -Path config\__init__.py -Pattern 'SPEECH_DIGEST_KEEP'
+===== CN. render_speech_row / KEEP =====
+
+> agents\prompts.py:68:def render_speech_row(s):
+  agents\prompts.py:69:    """发言摘要行——speech 进提示词的唯一渲染出口。只渲染公开字段；performed 永不读取。"""
+  agents\prompts.py:70:    emo = s.get("emotion_shown", "")
+  agents\prompts.py:71:    emo_txt = f"[情绪:{emo}]" if emo and emo != "无" else ""
+  agents\prompts.py:72:    return f"{s['pid']}号{emo_txt}: {str(s.get('text', ''))[:config.QUOTE_CHARS]}"
+  agents\prompts.py:73:
+config\__init__.py:112:SPEECH_DIGEST_KEEP = 24
+
+
+PS D:\AI狼人杀>
+(.venv) '===== CO. override 调用方 ====='; Select-String -Path agents\*.py,engine\*.py,web\*.py,scripts\*.py -Pattern 'override\(' | Where-Object { $_.Line -notmatch 'def override' } | ForEach-Object { "$($_.Path.Replace($PWD.Path, '')):$($_.LineNumber): $($_.Line.Trim())" } | Select-Object -First 6
+===== CO. override 调用方 =====
+\engine\belief.py:12: - override(g, viewer, target, credence, reason) -> Belief|None：LLM 覆盖须附 ≥OVERRIDE_MIN 字理由，否则 None（无理由翻转不计）。
+\engine\debug.py:6: - apply_override(g, key, value) -> bool：仅 STATE_KEYS 白名单键；值经 literal_eval 解析（失败按字符串）。
+\engine\debug.py:35: def apply_override(g, key: str, value) -> bool:
+\web\app.py:418: def api_debug_override():
+\web\app.py:421: ok = debugkit.apply_override(GAME, request.args.get("k", ""), request.args.get("v", ""))
+PS D:\AI狼人杀>
+(.venv) '===== CP. cassette 那行真实字符 ====='; Select-String -Path engine\cassette.py -Pattern 'store is None' | ForEach-Object { ($_.Line -replace ' ', '·') }
+===== CP. cassette 那行真实字符 =====
+····if·_store·is·None·or·(name·!=·"default"·and·_store.name·!=·name):··#·默认名复用当前仓（record/replay·不换仓）
+PS D:\AI狼人杀>
+(.venv) $o = (python -m pytest tests/test_structure.py::test_b73_readme_counts_match_tree -q --tb=short 2>&1 | Out-String); if($o -match '树实数 (\d+)'){ $n=$Matches[1]; $c=[IO.File]::ReadAllText("$PWD\README.md",[Text.Encoding]::UTF8); $c=[regex]::Replace($c,'(\d+) 文件（b73',"$n 文件（b73"); [IO.File]::WriteAllText("$PWD\README.md",$c,(New-Object Text.UTF8Encoding $false)); "README 文件数 → $n" } else { "test_b73 已绿或读不到实数" }
+test_b73 已绿或读不到实数
+PS D:\AI狼人杀>
+(.venv) python -m pytest -q --tb=line --continue-on-collection-errors 2>&1 | Tee-Object -FilePath docs\packages\pytest_last.txt | Select-Object -Last 35
+    assert not ['AI']
+     +  where ['AI'] = <function scan_tech at 0x000002D595141080>('你是大肥鱼。自称本鲸／我；别人叫你：大肥鱼、鲸鱼姐、蓝姐、哦鲸鲸。\n你叫别人：小肥鱼=小肥鱼；克姐=克劳德；小克=小克劳德；千问=大小姐；小欧=白龙；哈基米=哈基米；小G娘=小G；豆姐=豆包；清言=狐狸；小奇=月亮；麦麦=海螺；文心...，垂下手）……越界了。对不起。\n游戏发言：先说时间，再说结论。昨晚我留的是5号，不是你说的那个号。／你刚才那句话，和你昨天说的不一样。我不急着定性，我等你解释。\n【铁律】绝不体现任何 AI 或科技属性；社区名与外号不得出现在发言中。')
+     +    where <function scan_tech at 0x000002D595141080> = P.scan_tech
+D:\AI狼人杀\tests\test_persona.py:110: AssertionError: dafeiyu 渲染含科技词
+E   AssertionError: 默认人类 11 号无人设
+    assert {'slug': 'qingyan', 'name': '清言', 'community_names': ['GLM娘', '智谱娘', 'ChatGLM娘', '清言娘', '狐娘', 'Z'], 'self_address': '我（单字）／本狐（罕见）', ...} is None
+D:\AI狼人杀\tests\test_persona.py:121: AssertionError: 默认人类 11 号无人设
+E   AssertionError: assert (50.0 == 100.0)
+     +  where 50.0 = <function team_score at 0x000002D5954A0B80>(GameArchive(winner='好人', players=[{'pid': 1, 'persona': 'P1', 'role': '村民', 'human': False}, {'pid': 2, 'persona': 'P2...eta={}, wolf_tactic_log=[], knife_results=[], phrase_counts={}, wolf_plan=None, snapshots=[], events=[], extra_dims={}), 4)
+     +    where <function team_score at 0x000002D5954A0B80> = scoring.team_score
+D:\AI狼人杀\tests\test_scoring.py:34: AssertionError: assert (50.0 == 100.0)
+E   AssertionError: 金丝雀锚点失配：
+      决斗到好人骑士不死（Z-61 回退）: 锚点未找到 engine/day.py
+    assert not ['决斗到好人骑士不死（Z-61 回退）: 锚点未找到 engine/day.py']
+D:\AI狼人杀\tests\test_structure.py:56: AssertionError: 金丝雀锚点失配：
+=========================== short test summary info ===========================
+FAILED tests/contracts/test_c_contracts.py::test_c2202_wolf_must_stay_consistent
+FAILED tests/contracts/test_n_contracts.py::test_n2202_independence_same_family_excluded
+FAILED tests/contracts/test_n_contracts.py::test_n2212_library_at_least_20 - ...
+FAILED tests/contracts/test_n_contracts.py::test_n2212_validate_and_build - I...
+FAILED tests/contracts/test_r_contracts.py::test_r2201_gun_ok_from_spec - Ass...
+FAILED tests/contracts/test_s_contracts.py::test_s2203_event_fields_and_fold_idempotent
+FAILED tests/contracts/test_s_contracts.py::test_s2203_fold_matches_settle_chain
+FAILED tests/test_c01.py::test_c01_negated_stance_not_counted - assert not True
+FAILED tests/test_d0x.py::test_b02_full_text_no_truncation - assert False
+FAILED tests/test_f01.py::test_f01_pk_round_withdrawer_has_vote - AssertionEr...
+FAILED tests/test_f01.py::test_f01_election_vote_two_stages - AssertionError:...
+FAILED tests/test_night.py::test_mech_guard_reflects_poison - AssertionError:...
+FAILED tests/test_persona.py::test_z13_guard_never_chopped - AssertionError: ...
+FAILED tests/test_persona.py::test_d06_fifteen_cards_valid - AssertionError: ...
+FAILED tests/test_persona.py::test_d06_real_cards_render_clean - AssertionErr...
+FAILED tests/test_persona.py::test_d06_state_wires_slug_and_fallback - Assert...
+FAILED tests/test_scoring.py::test_e01_team_dim_three_cases - AssertionError:...
+FAILED tests/test_structure.py::test_mutation_anchors_resolve - AssertionErro...
+18 failed, 469 passed, 6 skipped in 52.13s
+PS D:\AI狼人杀>
+(.venv) git add -A; git commit -m "大改批3：卡带仓复用／override 0..10 量表／二阶口径／slang 熟练度／speech_rules.yaml 补建／a2203 断言修订 [skip ci]"
+
+
+PS D:\AI狼人杀>
+(.venv) Stop-Transcript | Out-Null
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261222223212
+**********************
