@@ -18,9 +18,9 @@ class Event:
     detail: dict = field(default_factory=dict)
 
 
-def emit(g, kind: str, actor: int | None = None, **detail) -> Event:
+def emit(g, ekind: str, actor: int | None = None, **detail) -> Event:
     """写一条带 id 的事件（经 glog.log_event 落 eval_meta.events）。"""
-    rec = glog.log_event(g, kind, actor, **detail)
+    rec = glog.log_event(g, ekind, actor, **{k: v for k, v in detail.items() if k != 'kind'})
     return Event(**rec)
 
 

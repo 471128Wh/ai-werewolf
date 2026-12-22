@@ -156,8 +156,8 @@ def _polish_speech(g, p, speech, comm):
             t2 = _rewrite_once(g, p, comm, f"【发言结构未达标】{viol}。{speech_rules.rewrite_hint(viol)}", lambda t: not speech_rules.check_speech(t))
             if t2:
                 txt = t2
-        elif comm:
-            comm.ui_log(f"⚠️ 裁判核对：{p['id']}号发言结构未达标 {viol}", "sys")
+            elif comm:
+                comm.ui_log(f"⚠️ 裁判核对：{p['id']}号发言结构未达标 {viol}", "sys")
     if memory.meta_preamble(txt):
         if p.human:
             txt = memory.strip_meta(txt)

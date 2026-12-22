@@ -366,7 +366,7 @@ def _wolf_round(g, comm):
             g["wolf_channel"].append({"day": g["day"], "round": TALK_ROUNDS + CHAT_ROUNDS + 1, "pid": pid, "text": f"（反对刀{proposal}号）{txt}"})
         proposer = next((pid for pid, t, _ in stances if t == proposal), None)
         if proposer and not by_id(g, proposer).human:
-            a = ports.ask_decide(g, by_id(g, proposer), "wolf_chat", extra_task=f"队友反对刀{proposal}号：{[t for _, t, objections]}。"
+            a = ports.ask_decide(g, by_id(g, proposer), "wolf_chat", extra_task=f"队友反对刀{proposal}号：{[t for _, t in objections]}。"
                                 "坚持或改刀，输出'刀X号|理由'。", temperature=0.7, max_tokens=120)
             raw2 = str(a.get("content") or "")
             m = re.search(r"刀\s*(\d+)\s*号", raw2)

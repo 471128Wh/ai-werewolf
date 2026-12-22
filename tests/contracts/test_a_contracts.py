@@ -111,7 +111,7 @@ def test_a2201_retry_backoff_on_429(monkeypatch):
 # ── A22-02 ──
 def test_a2202_cost_ledger_by_phase(monkeypatch):
     """（正例）set_phase 登记相位 → 按相位分账；总量累计；缺相位归 other。"""
-    monkeypatch.setattr(llm, "_get_client", lambda *a, **k: _client(_resp(pt=100, ct=50))))
+    monkeypatch.setattr(llm, "_get_client", lambda *a, **k: _client(_resp(pt=100, ct=50)))
     g = make_game("classic", seed=1)
     p = g.players[0]
     llm.set_phase("seer")
