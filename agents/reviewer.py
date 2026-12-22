@@ -27,7 +27,7 @@ def ask_ballot(ask, voter, view, others, all_pids):
         payload = json.dumps({"you_are": voter, "others": others, "all_pids": all_pids, "dims": list(aggregate.DIMS), "archive": view}, ensure_ascii=False)
     except (TypeError, ValueError) as e:
         return None, f"解析失败: 档案不可序列化（{type(e).__name__}）"
-    messages = [{"role": "system", "content": _PROMPT.format(voter=voter)}, {"role": "user", "content": payload}]
+    messages = [{"role": "system", "content": _PROMPT.replace('{voter}', str(voter))}, {"role": "user", "content": payload}]
     try:
         txt = ask("ballot", messages)
     except Exception as e:  # noqa: BLE001 —— 通道异常按弃权处理，不炸复盘
