@@ -235,6 +235,10 @@ def private_info(g, viewer):
     st = memory.speech_summary_table(g)
     if st:
         lines.append("【发言摘要表（引用唯一依据：引用报验/票型/身份必须与它一致）】\n" + st)
+    # C22-06 二阶口径：他人对 viewer 的高信念（≥7/10）——只读 beliefs 表里"关于我"的条目
+    _hi = sorted((int(h), v_) for h, tb in (g.beliefs or {}).items() if int(h) != viewer.id for t_, v_ in (tb or {}).items() if int(t_) == viewer.id and isinstance(v_, (int, float)) and v_ >= 7)
+    if _hi:
+        lines.append("【二阶口径（他眼里的我）】" + "；".join(f"{h}号认为我是狼（信念 {v_}/10）" for h, v_ in _hi))
     # ── v22 认知层接线（C22-01/02/03/04/05/07/08；D22-11）──
     bd = board.build(g)  # C22-01 公共信息板（纯公开记录）
     bl = board.render(bd, viewer.id)

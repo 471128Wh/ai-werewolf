@@ -73,7 +73,7 @@ _store: CassetteStore | None = None
 def store(name: str = "default") -> CassetteStore:
     """当前卡带仓（惰性建；测试可换名隔离）。"""
     global _store
-    if _store is None or _store.name != name:
+    if _store is None or (name != "default" and _store.name != name):  # 默认名复用当前仓（record/replay 不换仓）
         _store = CassetteStore(name)
         if REPLAY:
             _store.load()

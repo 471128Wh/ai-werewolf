@@ -89,10 +89,10 @@ def override(g, viewer, target: int, credence: float, reason: str = ""):
         return None
     if len(str(reason or "").strip()) < OVERRIDE_MIN:
         return None
-    c = max(0.0, min(1.0, float(credence)))
+    c = max(0.0, min(1.0, float(credence) / 10.0))  # C22-04：调用方按 0..10 量表给值
     b = Belief(target, "是狼(覆盖)", c, (str(reason)[:40],), g["day"], str(reason)[:40])
     cur = g.beliefs.setdefault(viewer.id, {})
-    cur[target] = b.to_scale()
+    cur[target] = int(round(c * 10))  # 覆盖直接写量表值，不受菜单 0.7 封顶
     g.belief_reasons.setdefault(viewer.id, {})[target] = f"LLM 覆盖：{str(reason)[:40]}"
     return b
 

@@ -1,0 +1,18 @@
+# D-05 发言骨架与四类禁忌（engine/speech_rules 读）：三段式／禁数值／元描述／场外／科技词；重写提示；节奏角色（仅评估参考）。
+version: v22.0-snap-007
+skeleton:
+  sentence_end: "。！？"
+  min_segments: 3
+  max_segments: 3
+forbidden:
+  numeric: '\d+\s*[%％±]|\d+\.\d+|(?:胜率|概率)\s*\d'
+  meta: [发言逻辑链, 逻辑链, 我要说的是, 下面我来说, 接下来我要说, 我的发言是这样的]
+  off_field: [贴脸, 场外, 现实里, 游戏外, 系统提示, 提示词, 裁判你]
+  tech: [AI, 语言模型, 大模型, 算力, 神经网络, GPT]
+rewrite_hint: "请用三段式重写。本次缺：{missing}；命中：{hits}。"
+rhythm:
+  roles:
+    1: 定性
+    9: 压轴
+    10: 中二
+    12: 收口

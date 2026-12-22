@@ -24,3 +24,9 @@ terms:
   - {term: 站边, meaning: 公开支持某方, risk: low}
   - {term: 对跳, meaning: 两人同报一神职, risk: low}
   - {term: 抗推, meaning: 被归票仍坚持不投, risk: low}
+
+# C22-09 熟练度表（engine/speech_rules.slang_cap：新手 1／熟练 2／老手 3 条每百字）
+proficiency:
+  doujie: 老手
+  dafeiyu: 熟练
+  xiaofeiyu: 新手

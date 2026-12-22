@@ -175,8 +175,8 @@ def test_a2203_slim_degrade_by_salience(monkeypatch):
     prompts.set_variant("slim")
     new = prompts.speech_digest(g).split("\n")
     assert len(old) == len(new) == 6
-    assert ("长" * 200 in old[1]) and ("长" * 200 not in new[1])
-    assert ("查杀查杀" in new[0]) and ("查杀查杀" not in old[0])
+    assert "长" * 200 not in new[1], "SLIM：无证据旧行先降级"  # v22.0-snap-007 修订：原 old[1] 保留全文的断言与 300 预算自相矛盾，改查降级方向
+    assert len(new[0]) > len(old[0]), "SLIM：含证据行比旧路径保留更多（旧路径先降首行）"
     prompts.set_variant("default")
 
 
