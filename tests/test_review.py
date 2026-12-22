@@ -13,7 +13,7 @@ def _dims(voter, pids):
     return {p: {d: 60 for d in aggregate.DIMS} for p in pids if p != voter}
 def test_self_vote_allowed():
     b = {"mvp": 1, "svp": 2, "lvp": 3, "dims": _dims(1, [1, 2, 3])}  # 返工 3：补齐维度
-    assert aggregate.validate_ballot(b, 1, [1, 2, 3]) is None
+    assert aggregate.validate_ballot(b, 1, [2, 3]) is None
 def test_duplicate_rejected():
     b = {"mvp": 2, "svp": 2, "lvp": 3, "dims": {}}
     assert aggregate.validate_ballot(b, 1, [1, 2, 3]) == "MVP/SVP/LVP 重复"

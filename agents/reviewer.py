@@ -21,6 +21,11 @@ def _pid(v, all_pids):
     return t if t in all_pids else None
 
 
+def _dims(raw, all_pids):
+    'JSON 键必为字符串：维度键归一为 int 座位号；非 dict／非法键丢弃。'
+    return {_pid(k, all_pids): v for k, v in (raw.items() if isinstance(raw, dict) else []) if _pid(k, all_pids) is not None}
+
+
 def ask_ballot(ask, voter, view, others, all_pids):
     """收集一张选票。输入：ask(kind, messages)、投票者、档案视图、可选名单、全员名单；输出：(选票或 None, 错误或 None)；不抛。"""
     try:
@@ -36,7 +41,7 @@ def ask_ballot(ask, voter, view, others, all_pids):
     d = llm.parse_json_block(txt) if isinstance(txt, str) else None
     if not isinstance(d, dict):
         return None, "解析失败: 非 JSON 选票"
-    b = {"mvp": _pid(d.get("mvp"), all_pids), "svp": _pid(d.get("svp"), all_pids), "lvp": _pid(d.get("lvp"), all_pids), "dims": d.get("dims") or {}}
+    b = {"mvp": _pid(d.get("mvp"), all_pids), "svp": _pid(d.get("svp"), all_pids), "lvp": _pid(d.get("lvp"), all_pids), "dims": _dims(d.get("dims"), all_pids)}
     err = aggregate.validate_ballot(b, voter, others)
     if err:
         return None, f"解析失败: {err}"
