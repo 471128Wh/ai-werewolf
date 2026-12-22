@@ -16,17 +16,18 @@ class Event:
     kind: str
     actor: int | None
     detail: dict = field(default_factory=dict)
+    seq: int = -1  # S22-03：序号＝id（单调递增）
 
 
 def emit(g, ekind: str, actor: int | None = None, **detail) -> Event:
     """写一条带 id 的事件（经 glog.log_event 落 eval_meta.events）。"""
     rec = glog.log_event(g, ekind, actor, **{k: v for k, v in detail.items() if k != 'kind'})
-    return Event(**rec)
+    return Event(**rec, seq=rec["id"])
 
 
 def of(g) -> list:
     """只读拷贝为 Event 列表。"""
-    return [Event(**dict(e)) for e in glog.events(g)]
+    return [Event(**dict(e), seq=e["id"]) for e in glog.events(g)]
 
 
 def _as_list(src) -> list:

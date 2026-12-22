@@ -7,7 +7,7 @@ def _arch(roles=None, **kw):
     players = [{"pid": i, "persona": f"P{i}", "role": "村民", "human": False} for i in range(1, 13)]
     for pid, r in (roles or {}).items():
         players[pid - 1]["role"] = r
-    return scoring.GameArchive(winner="好人", players=players, deaths=[], votes=[], speeches=[], reads={}, night_log=[], **kw)
+    return scoring.GameArchive(winner="好人", players=players, deaths=[], reads={}, **kw)
 
 
 def _sp(pid, text, day=1):

@@ -6,7 +6,8 @@ import pathlib
 import comm as comm_mod
 import web.app as W
 from util import make_game
-from engine import glog, prompts
+from engine import glog
+from agents import prompts
 from agents import prompts as P
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 

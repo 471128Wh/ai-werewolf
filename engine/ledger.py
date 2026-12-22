@@ -59,16 +59,16 @@ def contradictions(led: ClaimLedger) -> list[dict]:
         if len(roles) > 1:
             out.append({"pid": pid, "kind": "身份", "detail": "→".join(sorted(roles)), "day": max(e.day for e in es)})
     seen: dict = {}
-    for e in es:
+    for e in led.entries:
         if e.kind != "查验":
             continue
-        prev = seen.get(e.target)
+        prev = seen.get((e.pid, e.target))
         if prev and prev.value != e.value:
-            out.append({"pid": pid, "kind": "查验", "detail": f"验{e.target}号前后不一：{prev.value}→{e.value}", "day": e.day})
-        seen[e.target] = e
-    for e in es:
+            out.append({"pid": e.pid, "kind": "查验", "detail": f"验{e.target}号前后不一：{prev.value}→{e.value}", "day": e.day})
+        seen[(e.pid, e.target)] = e
+    for e in led.entries:
         if e.kind == "票型" and e.target is not None and (e.pid, e.day) in votes and votes[(e.pid, e.day)] != e.target:
-            out.append({"pid": pid, "kind": "票型", "detail": f"D{e.day}承诺投{e.target}号，实际投{votes[(e.pid, e.day)]}号", "day": e.day})
+            out.append({"pid": e.pid, "kind": "票型", "detail": f"D{e.day}承诺投{e.target}号，实际投{votes[(e.pid, e.day)]}号", "day": e.day})
     return out
 
 

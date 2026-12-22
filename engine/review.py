@@ -19,7 +19,7 @@ def _review_archive(a, ask, cfg, ballot=None):
     hard_total = {p["pid"]: scoring.hard_total(a, p["pid"]) for p in a.players}
     all_pids = [p["pid"] for p in a.players]
     voters = [p["pid"] for p in a.players if scoring.is_ai(a, p["pid"]) or cfg["human_ballot"]]
-    ab = ballot if ballot is None else ab  # noqa: F841 —— 保留原行（见下：None 时取注入通道）
+    ab = ballot  # noqa: F841 —— 保留原行（见下：None 时取注入通道）
     if ab is None:
         _, ab = ports.review_channels()  # C-06：经注入通道取选票收集器
     if ab is None:
