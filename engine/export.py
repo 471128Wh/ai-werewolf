@@ -27,6 +27,10 @@ def desensitize(obj):
 
 def _bundle(g) -> dict:
     d = g.to_dict()
+    _st = d.get('state') if isinstance(d.get('state'), dict) else d  # N22-03：分享只留公开记录——狼队黑板/计划不导出
+    if isinstance(_st, dict):
+        for _k in ('wolf_channel', 'wolf_plan'):
+            _st.pop(_k, None)
     d["decisions"] = glog.query(g)
     d["timeline"] = timeline.build(g)
     return desensitize(d)

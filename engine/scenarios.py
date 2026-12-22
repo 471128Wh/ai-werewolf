@@ -8,6 +8,7 @@
 from __future__ import annotations
 import pathlib
 import yaml
+import config
 from engine import state, workshop
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCENARIOS_DIR = ROOT / "data" / "scenarios"
@@ -16,7 +17,7 @@ def load_scenarios() -> dict:
     out: dict = {}
     if not SCENARIOS_DIR.exists():
         return out
-    for p in sorted(SCENARIOS_DIR.glob("*.yaml")):
+    for p in sorted(list(SCENARIOS_DIR.glob("*.yaml")) + list(SCENARIOS_DIR.glob("*.yml"))):  # 两种扩展名都收
         try:
             d = yaml.safe_load(p.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001 —— 坏场景不阻塞加载
@@ -33,7 +34,8 @@ def build(name: str, board_id=None, human_seat=None, seed=None):
     """按场景构造对局。输入：场景名、可选板/人类座位/种子；输出：Game；未知场景 → 原样新局（记 scenario_error）。"""
     sc = load_scenarios().get(name)
     bid = board_id or (sc or {}).get("board") or "classic"
-    if bid not in state.config.BOARDS if hasattr(state, "config") else False:
+    if bid not in config.BOARDS:  # 未知板回退 classic（不依赖 state 是否暴露 config）
+        bid = "classic"
         bid = "classic"
     g = state.new_game(board_id=bid, human_seat=human_seat, rotation_seed=seed)
     if sc is None:

@@ -18,7 +18,10 @@ def summary(meta: dict) -> dict:
     tu = m.get("token_usage") or {}
     led = m.get("cost_ledger") or {}
     by_phase = {ph: {"prompt": int(v.get("prompt", 0) or 0), "completion": int(v.get("completion", 0) or 0), "calls": int(v.get("calls", 0) or 0), "cost": round(float(v.get("cost", 0.0) or 0.0), 4)} for ph, v in led.items()}
-    return {"prompt": int(tu.get("prompt", 0) or 0), "completion": int(tu.get("completion", 0) or 0), "calls": int(tu.get("calls", 0) or 0), "cost": round(sum(v["cost"] for v in by_phase.values()), 4), "by_phase": by_phase}
+    _p, _c, _n = (int(tu.get(k, 0) or 0) for k in ('prompt', 'completion', 'calls'))
+    if not (_p + _c) and by_phase:  # 缺 token_usage 时以相位账本为准（账本即用量）
+        _p = sum(v['prompt'] for v in by_phase.values()); _c = sum(v['completion'] for v in by_phase.values()); _n = sum(v['calls'] for v in by_phase.values())
+    return {"prompt": _p, "completion": _c, "calls": _n, "cost": round(sum(v["cost"] for v in by_phase.values()), 4), "by_phase": by_phase}
 
 
 def alert(summ: dict, budget: int = BUDGET_TOKENS_PER_GAME) -> list:

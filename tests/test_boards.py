@@ -246,7 +246,7 @@ def test_first_blast_saves_runners(fake_env):
     assert g["election_state"] == "interrupted"
     assert g["election_runners"] == alive_ids
     assert g["day_ended"] is True
-    assert g["votes"][-1]["kind"] in ("上警", "警长")
+    assert g.votes[-1]["kind"] in ("上警", "警长")
 
 
 def test_election_resume_day2():

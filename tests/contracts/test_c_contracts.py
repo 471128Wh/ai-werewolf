@@ -292,10 +292,10 @@ def test_c2208_threat_score_range():
     g = make_game("classic", seed=1)
     seer = next(p for p in g.players if p.role == "预言家")
     ts = api(reveal, "threat_score", "threat")
-    s1 = ts(g, seer, api(board, "build")(g))
+    s1 = ts(g, seer, api(board, "build")(g))[0]
     assert 0.0 <= s1 <= 1.0
     g["night_log"].append({"night": 1, "kind": "验", "target": seer.id, "actor": 3, "result": "查杀"})
-    assert ts(g, seer, api(board, "build")(g)) >= s1
+    assert ts(g, seer, api(board, "build")(g))[0] >= s1
 
 
 def test_c2208_reveal_decision_keys():

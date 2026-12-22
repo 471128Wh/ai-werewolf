@@ -139,3 +139,18 @@ def _validate_boards() -> None:
 
 
 _validate_boards()
+
+# ── R22-01 规则即数据：每板规格（与 data/boards/*.yaml 的 spec 同步；BOARDS 为字面量时由此提供）──
+try:
+    import pathlib as _pl
+    import yaml as _yl
+    RULES_SPEC: dict = {}
+    for _bd in (_pl.Path(__file__).resolve().parent.parent / "data" / "boards").glob("*.yaml"):
+        if _bd.name == "spec.yaml":
+            continue
+        _d = _yl.safe_load(_bd.read_text(encoding="utf-8")) or {}
+        if isinstance(_d, dict) and _d.get("name"):
+            RULES_SPEC[_bd.stem] = str(_d.get("spec") or "")
+            RULES_SPEC[_d["name"]] = RULES_SPEC[_bd.stem]
+except Exception:  # noqa: BLE001 —— 数据缺失不致命
+    RULES_SPEC = {}
