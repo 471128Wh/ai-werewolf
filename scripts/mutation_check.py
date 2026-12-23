@@ -37,13 +37,13 @@ MUTATIONS = [
     ("engine/night_actions.py", 'camp = "狼人" if d.get("role") in config.WOLF_ROLE_NAMES else "好人"', 'camp = "好人"', "守墓人验狼恒好人（G-5 阵营）", ["tests/test_gravekeeper.py"]),
     ("engine/exile.py", 'if p.role == "白狼王" and take_target and take_target != p.id:', 'if p.role == "白狼王" and take_target:', "白狼王可带走自己（G-3 回退）", ["tests/test_boards.py"]),
     ("engine/exile.py", 'if g["election_state"] == "pending":', "if False:", "第一爆不中断竞选（G-7 回退）", ["tests/test_boards.py"]),
-    ("engine/settle.py", 'if cause not in ("夜刀", "双刀", "毒杀", "枪杀"):', 'if cause not in ("夜刀", "双刀", "毒杀"):', "天亮枪伤免疫失效（N-7 回退）", ["tests/test_settle.py"]),
+    ("engine/settle.py", '        return False\n    if cause not in ("夜刀", "双刀", "毒杀", "枪杀"):', '        return False\n    if cause not in ("夜刀", "双刀", "毒杀"):', "天亮枪伤免疫失效（N-7 回退）", ['tests/test_settle.py']),
     ("engine/exile.py", "_idiot_speech(g, comm, exiled)", "pass # N-8 缺失：翻牌无发言", "白痴翻牌无发言（N-8 回退）", ["tests/test_boards.py"]),
     # ── v22.0-snap-007 Z-61：决斗到好人——骑士以死谢罪 ──
     ("engine/exile.py", 'settle.settle_chain(g, comm, [{"pid": p.id, "cause": "决斗", "lw" : False, "actor": t}], scene="exile")  # Z-61：骑士以死谢罪', "pass # Z-61 回退", "决斗到好人骑士不死（Z-61 回退）", ["tests/test_boards.py"]),
     # ── 结算链四步/白名单/胜负穿插 ──
-    ("engine/settle.py", 'if cause not in config.GUN_OK_CAUSES and cause != "双刀":', "if False:", "抑制白名单失效（毒死也能开枪）", ["tests/test_settle.py"]),
-    ("engine/settle.py", "if check_win(g):", "if False:", "胜负判定被跳过（枪跑到胜负前）", ["tests/test_settle.py"]),
+    ("engine/settle.py", '            continue\n        if cause not in config.GUN_OK_CAUSES and cause != "双刀":', '            continue\n        if False:', "抑制白名单失效（毒死也能开枪）", ['tests/test_settle.py']),
+    ("engine/settle.py", '        events.emit(g, "settle", p.id, cause=cause) # S22-03：settle 类计数与结算链一致\n        if check_win(g):', '        events.emit(g, "settle", p.id, cause=cause) # S22-03：settle 类计数与结算链一致\n        if False:', "胜负判定被跳过（枪跑到胜负前）", ['tests/test_settle.py']),
     ("engine/settle.py", "settled.append((p, e))", "pass # settled 不收人（P0-2 回归兜底）", "夜死者不进 settled（首夜遗言制/夜死情绪失效）", ["tests/test_settle.py"]),
     # ── 屠城条款（防复活）──
     ("engine/state.py", "elif not gods or not villagers:", "elif not gods or not villagers or len(ws) >= len(goods):", "屠城条款复活（封板 D-19 违反）", ["tests/test_state.py"]),
@@ -57,7 +57,7 @@ MUTATIONS = [
     ("engine/recall.py", "BIAS_CEIL = 7", "BIAS_CEIL = 9", "局内偏置上限失效", ["tests/test_recall.py"]),
     ("engine/recall.py", '_POS_TAIL = "旧怨/怀疑只是先验：先听他发言，要指认必须拿本局证据"', '_POS_TAIL = "他就是狼，归票投他"', "先验口吻变结论（宪法红线）", ["tests/test_recall.py"]),
     ("engine/recall.py", "if said != actual:", "if False:", "言行核对失效", ["tests/test_recall.py"]),
-    ("agents/decisions.py", "1 <= tgt <= 12 and tgt != p.id", "1 <= tgt <= 12", "判读可指向自己", ["tests/test_decisions.py"]),
+    ("agents/decisions.py", '        return False\n    if not (tgt and 1 <= tgt <= 12 and tgt != p.id):', '        return False\n    if not (tgt and 1 <= tgt <= 12):', "判读可指向自己", ['tests/test_decisions.py']),
     # ── 竞选/警徽/护栏 ──
     ("engine/election.py", "run = True", "run = False", "预言家强制上警失效", ["tests/test_badge.py"]),
     ("engine/badge.py", 'm = re.search(r"移交\\s*(\\d+)\\s*号", raw)', "m = None", "警徽永远移交失败", ["tests/test_badge.py"]),
