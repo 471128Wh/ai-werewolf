@@ -53,7 +53,7 @@ def test_observe_data_never_in_prompts():
     for f in list((ROOT / "engine").glob("*.py")) + list((ROOT / "agents").glob("*.py")):
         src = f.read_text(encoding="utf-8")
         assert "api/observe" not in src and "/observe" not in src, f.name
-    src = (ROOT / "web" / "app.py").read_text(encoding="utf-8")
+    src = "\n".join(p.read_text(encoding="utf-8") for p in [ROOT / "web" / "app.py", *sorted((ROOT / "web").glob("routes_*.py"))]) # 结构分层：观察路由在蓝图里
     assert "ask_decide" not in src and "call_llm" not in src and "private_info" in src
 
 
