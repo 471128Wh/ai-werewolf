@@ -30,7 +30,8 @@ def test_e01_team_dim_three_cases():
     a = _arch(roles={2: "狼人", 3: "机械狼", 4: "村民"}, night_log=[{"night": 1, "kind": "刀", "target": 9, "by": [2]}, {"night": 2, "kind": "刀", "target": 8, "by": [2]}])
     assert scoring.team_score(a, 2) == 100.0, "知情狼刀口一致率 100（E-01#7 金丝雀：狼分支）"
     assert scoring.team_score(a, 3) == 50.0, "互不知晓者不参与集体刀——不适用"
-    b = _arch(votes=[  # v22.0-snap-007 修订：第二天 4 号票 5→7（原数据与"跟归票 100"自相矛盾）{"day": 1, "kind": "放逐", "call": 7, "ballots": {4: 7, 5: 3}}, {"day": 2, "kind": "放逐", "call": 7, "ballots": {4: 7, 5: 3}}])
+    # v22.0-snap-007 修订：第二天 4 号票 5→7（原数据与"跟归票 100"自相矛盾）
+    b = _arch(votes=[{"day": 1, "kind": "放逐", "call": 7, "ballots": {4: 7, 5: 3}}, {"day": 2, "kind": "放逐", "call": 7, "ballots": {4: 7, 5: 3}}])
     assert scoring.team_score(b, 4) == 100.0 and scoring.team_score(b, 5) == 0.0
     assert scoring.team_score(_arch(), 4) == 50.0
 
