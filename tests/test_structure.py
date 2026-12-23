@@ -74,12 +74,12 @@ def test_lvp_none_render_report(monkeypatch, tmp_path):
     assert "空缺" in out and "仅 1 张" in out
 def test_knife_none_no_none_text():
     """女巫提示 knife=None 不再显示'None号'（源码级断言）。"""
-    src = (ROOT / "engine" / "night_actions.py").read_text(encoding="utf-8") # 结构分层：女巫四函数在 night_actions
+    src = (ROOT / "engine" / "night_witch.py").read_text(encoding="utf-8") # 结构分层：女巫四函数在 night_witch
     assert "今晚无人被刀" in src
     assert "if (knife and knows_knife)" in src
 def test_g3_double_guard_settlement_gate():
     """G-3：结算闸守卫在位（带走自己被结算层拦截——金丝雀锚点行）。"""
-    src = (ROOT / "engine" / "exile.py").read_text(encoding="utf-8") # 结构分层：_detonate 在 exile
+    src = (ROOT / "engine" / "exile_duel.py").read_text(encoding="utf-8") # 结构分层：_detonate 在 exile_duel
     assert "and take_target != p.id:" in src
 # ── v21.0 收口批 1d-11 ──
 def test_p04_smoke_vote_assertion_present():

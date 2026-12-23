@@ -21,7 +21,7 @@ AI_WW_API_KEY_{seat}／AI_WW_BASE_URL_{seat}／AI_WW_MODEL_{seat}	座位级 prov
 AI_WW_API_KEY_0	评审出口 seat 0
 运行态文件（.gitignore 排除 data/*.json）：data/meta.json（跨局档案）、data/database.json（结构化库）、lessons.json、evolution.json、cassettes（录制开关默认关）。
 4. 目录树（b73 口径计数）
-162 文件（b73 口径：不含 docs/、data/、运行态与备份；不含交接文档 MANIFEST.md／HANDOFF.md；不含首跑录制件 tests/golden、tests/cassettes）
+164 文件（b73 口径：不含 docs/、data/、运行态与备份；不含交接文档 MANIFEST.md／HANDOFF.md；不含首跑录制件 tests/golden、tests/cassettes）
 目录	文件数	内容
 根	9	comm.py conftest.py requirements.txt requirements.lock pyproject.toml .bandit.yml radon.cfg .gitignore README.md（config.py 已按 Z-60 并入 config/init.py，根不再有 config.py）
 config/	2	init.py（Z-60） seating.py

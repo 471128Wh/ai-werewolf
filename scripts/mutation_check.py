@@ -27,7 +27,7 @@ MUTATIONS = [
     ("engine/wolf_talk.py", "actors = [w for w in alive(g) if w.role in config.WOLF_TEAM_ROLES]", "actors = [w for w in alive(g) if w.role in config.WOLF_ROLE_NAMES]", "机械狼参与夜间协商", ["tests/test_rules.py"]),
     # ── 夜间结算边界 ──
     ("engine/night_resolve.py", "if guarded and saved:", "if guarded or saved:", "同守同救不再死", ["tests/test_night.py"]),
-    ("engine/night_actions.py", "if save_ok and knife and knife != witch.id and", "if save_ok and knife and", "女巫可自救（封板判定1回退）", ["tests/test_badge.py", "tests/test_night.py"]),
+    ("engine/night_witch.py", "if save_ok and knife and knife != witch.id and", "if save_ok and knife and", "女巫可自救（封板判定1回退）", ["tests/test_badge.py", "tests/test_night.py"]),
     ("engine/night_resolve.py", 'if g["dreamer"] == tgt:', "if False:", "梦游者免疫失效（刀口必死）", ["tests/test_boards.py"]),
     ("engine/night_resolve.py", 'if cause == "双刀":', "if False:", "破盾刀失效（双刀被守/救挡）", ["tests/test_boards.py", "tests/test_night.py"]),
     ("engine/night_resolve.py", 'elif g["mech_guard_target"] == pt:', "elif False:", "学习守护反伤失效", ["tests/test_boards.py", "tests/test_night.py"]),
@@ -35,12 +35,12 @@ MUTATIONS = [
     # ── v20 新增：N/G 组防护 ──
     ("engine/night_actions.py", '"狼人" if by_id(g, t).role in config.WOLF_ROLE_NAMES else "好人"', '"好人"', "预言家验机械狼洗白（N-2 回退）", ["tests/test_boards.py"]),
     ("engine/night_actions.py", 'camp = "狼人" if d.get("role") in config.WOLF_ROLE_NAMES else "好人"', 'camp = "好人"', "守墓人验狼恒好人（G-5 阵营）", ["tests/test_gravekeeper.py"]),
-    ("engine/exile.py", 'if p.role == "白狼王" and take_target and take_target != p.id:', 'if p.role == "白狼王" and take_target:', "白狼王可带走自己（G-3 回退）", ["tests/test_boards.py"]),
-    ("engine/exile.py", 'if g["election_state"] == "pending":', "if False:", "第一爆不中断竞选（G-7 回退）", ["tests/test_boards.py"]),
+    ("engine/exile_duel.py", 'if p.role == "白狼王" and take_target and take_target != p.id:', 'if p.role == "白狼王" and take_target:', "白狼王可带走自己（G-3 回退）", ["tests/test_boards.py"]),
+    ("engine/exile_duel.py", 'if g["election_state"] == "pending":', "if False:", "第一爆不中断竞选（G-7 回退）", ["tests/test_boards.py"]),
     ("engine/settle.py", '        return False\n    if cause not in ("夜刀", "双刀", "毒杀", "枪杀"):', '        return False\n    if cause not in ("夜刀", "双刀", "毒杀"):', "天亮枪伤免疫失效（N-7 回退）", ['tests/test_settle.py']),
     ("engine/exile.py", "_idiot_speech(g, comm, exiled)", "pass # N-8 缺失：翻牌无发言", "白痴翻牌无发言（N-8 回退）", ["tests/test_boards.py"]),
     # ── v22.0-snap-007 Z-61：决斗到好人——骑士以死谢罪 ──
-    ("engine/exile.py", 'settle.settle_chain(g, comm, [{"pid": p.id, "cause": "决斗", "lw" : False, "actor": t}], scene="exile")  # Z-61：骑士以死谢罪', "pass # Z-61 回退", "决斗到好人骑士不死（Z-61 回退）", ["tests/test_boards.py"]),
+    ("engine/exile_duel.py", 'settle.settle_chain(g, comm, [{"pid": p.id, "cause": "决斗", "lw" : False, "actor": t}], scene="exile")  # Z-61：骑士以死谢罪', "pass # Z-61 回退", "决斗到好人骑士不死（Z-61 回退）", ["tests/test_boards.py"]),
     # ── 结算链四步/白名单/胜负穿插 ──
     ("engine/settle.py", '            continue\n        if cause not in config.GUN_OK_CAUSES and cause != "双刀":', '            continue\n        if False:', "抑制白名单失效（毒死也能开枪）", ['tests/test_settle.py']),
     ("engine/settle.py", '        events.emit(g, "settle", p.id, cause=cause) # S22-03：settle 类计数与结算链一致\n        if check_win(g):', '        events.emit(g, "settle", p.id, cause=cause) # S22-03：settle 类计数与结算链一致\n        if False:', "胜负判定被跳过（枪跑到胜负前）", ['tests/test_settle.py']),
