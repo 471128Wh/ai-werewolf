@@ -20,7 +20,7 @@ def test_public_emotion_visible_private_flag_not():
 
 
 def test_prompts_source_never_reads_private_flag():
-    src = (ROOT / "agents" / "prompts.py").read_text(encoding="utf-8")
+    src = "\n".join(p.read_text(encoding="utf-8") for p in [ROOT / "agents" / "prompts.py", ROOT / "agents" / "private_sheet.py"]) # 结构分层：私密小纸条在 private_sheet
     assert '"performed"' not in src and "'performed'" not in src
 
 
