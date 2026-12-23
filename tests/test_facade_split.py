@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""tools/facade_split.py 自检：逐字搬运、门面转出、global 访问器、参数名不被未定义检查误报、含 global 的函数拒搬、CRLF 保留。"""
+"""tools/facade_split.py 自检：逐字搬运、门面转出、global 访问器、含 global 的函数拒搬、CRLF 保留。
+路径约定：split 收"包/模块.py"相对路径（见工具文件头用法），测试在临时目录里照此搭 pkg/。"""
 import pathlib
 import sys
 
@@ -43,16 +44,18 @@ SRC = "\n".join([
 ])
 
 
-def test_split_moves_verbatim_and_adds_accessor(tmp_path):
-    p = tmp_path / "probe_mod.py"
+def test_split_moves_verbatim_and_adds_accessor(tmp_path, monkeypatch):
+    (tmp_path / "pkg").mkdir()
+    p = tmp_path / "pkg" / "probe_mod.py"
     p.write_text(SRC, encoding="utf-8", newline="\r\n")
-    out, fac, new = split(str(p), [("probe_part", "探针", ["Bag", "moved"])])
-    part, crlf = out["probe_part.py"]
-    assert crlf is True and list(new) == ["probe_part.py"]
+    monkeypatch.chdir(tmp_path)  # 工具约定：传"包/模块.py"相对路径（绝对路径拼不出合法 import）
+    out, fac, new = split("pkg/probe_mod.py", [("probe_part", "探针", ["Bag", "moved"])])
+    part, crlf = out["pkg/probe_part.py"]
+    assert crlf is True and list(new) == ["pkg/probe_part.py"]
     assert "def pick(self, min_conf=0.0, owner=None):" in part
     assert "if _flag_fac():" in part and "def _flag_fac():" in part and "_FLAG_DEFAULT = False" in part
     assert "global FLAG" not in part
-    assert ".probe_part import Bag, moved  # noqa: F401 门面转出" in fac
+    assert "from pkg.probe_part import Bag, moved # noqa: F401 门面转出" in fac
     assert "def set_flag" in fac and "global FLAG" in fac and "def outside" in fac and "class Bag" not in fac
 
 

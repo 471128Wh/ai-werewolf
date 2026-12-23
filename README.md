@@ -21,7 +21,7 @@ AI_WW_API_KEY_{seat}／AI_WW_BASE_URL_{seat}／AI_WW_MODEL_{seat}	座位级 prov
 AI_WW_API_KEY_0	评审出口 seat 0
 运行态文件（.gitignore 排除 data/*.json）：data/meta.json（跨局档案）、data/database.json（结构化库）、lessons.json、evolution.json、cassettes（录制开关默认关）。
 4. 目录树（b73 口径计数）
-166 文件（b73 口径：不含 docs/、data/、运行态与备份；不含交接文档 MANIFEST.md／HANDOFF.md；不含首跑录制件 tests/golden、tests/cassettes）
+168 文件（b73 口径：不含 docs/、data/、运行态与备份；不含交接文档 MANIFEST.md／HANDOFF.md；不含首跑录制件 tests/golden、tests/cassettes）
 目录	文件数	内容
 根	9	comm.py conftest.py requirements.txt requirements.lock pyproject.toml .bandit.yml radon.cfg .gitignore README.md（config.py 已按 Z-60 并入 config/init.py，根不再有 config.py）
 config/	2	init.py（Z-60） seating.py
@@ -33,7 +33,7 @@ scripts/	7	postgame eval smoke mutation_check vulture_whitelist audit_keys selfp
 tools/	2	import_personas import_graph
 web/	1	app.py（ROUTE_TABLE 见文件；DEBUG_ON 默认关＝无 /debug 路由）
 personas/	17	schema.json relationships.yaml＋15 张卡
-tests/	45	tests/ 35 文件（顶层：32 个 test_*.py＋conftest.py／util.py／fake_decider.py）＋contracts 7＋chaos 3
+tests/	45	tests/ 36 文件（顶层：33 个 test_*.py＋conftest.py／util.py／fake_decider.py）＋contracts 7＋chaos 3
 合计 9＋2＋1＋1＋56＋5＋7＋2＋1＋17＋45＝146。数字三处同源：README／docs/architecture.md／tests/test_structure.py（b73 机器核）。
 5. 质量门禁与金丝雀
 金丝雀：scripts/mutation_check.py，计数单源＝len(MUTATIONS)；README↔实数双向核（tests/test_structure.test_readme_canary_count_matches）；锚点逐条静态可解析（test_mutation_anchors_resolve）。
