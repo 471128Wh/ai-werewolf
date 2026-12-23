@@ -329,7 +329,7 @@ def test_b74_day1_has_speech(fake_env):
 def test_b64_speech_order_modulo_is_player_count():
     """B-64：发言定序模数＝玩家数（源码无 '% 12'）。"""
     import pathlib
-    src = (pathlib.Path(__file__).resolve().parents[1] / "engine" / "day.py").read_text(encoding="utf-8")
+    src = (pathlib.Path(__file__).resolve().parents[1] / "engine" / "day_speech.py").read_text(encoding="utf-8") # 结构分层：_speech_order 在 day_speech
     assert "% 12" not in src and "n = len(g.players)" in src
 
 

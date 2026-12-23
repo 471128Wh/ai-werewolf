@@ -46,7 +46,7 @@ def test_vote_guard_strips_grudges_and_needs_evidence(fake_env):
     assert day._check_vote_reason(g, v, "他发言矛盾，我投他")  # 直接有证据
 def test_vote_intent_anchor():
     """归票锚定行在位（拆分后位于 _collect_ballots；行为路径经 _vote_round，见 test_boards 系）。"""
-    src = (ROOT / "engine" / "day.py").read_text(encoding="utf-8")
+    src = (ROOT / "engine" / "exile.py").read_text(encoding="utf-8") # 结构分层：_collect_ballots 在 exile
     assert "if intent and intent in cands and intent != tgt:" in src
 def test_new_state_keys_registered():
     for k in ("wolf_plan", "knife_second", "dreamer", "mech_learned", "duel_used", "sheriff_call", "feared_tonight", "knife_results", "wolf_strategy", "wolf_jumper", "phrase_counts", "day_ended", "election_state", "election_runners", "meta_recorded"):
@@ -75,10 +75,10 @@ def test_d01_d02_emotion_wiring_source():
     """D-01/D-02：情绪接线行在位（发言攻击＋票型结果；拆分后分别位于 _speech_round／_tally_and_record）。"""
     src = (ROOT / "engine" / "day.py").read_text(encoding="utf-8")
     assert "emotion.on_speech_attacks(g, p.id, txt)" in src
-    assert "emotion.on_vote_result(g, weights," in src
+    assert "emotion.on_vote_result(g, weights," in (ROOT / "engine" / "exile.py").read_text(encoding="utf-8") # 结构分层：_tally_and_record 在 exile
 def test_a02_no_dead_feared_branches():
     """A-02（G-10）：与梦魇不同板角色的行动函数不得引用 feared_tonight（Z-24：inspect 源码改 AST 名字/常量扫描）。"""
-    tree = ast.parse((ROOT / "engine" / "night.py").read_text(encoding="utf-8"))
+    tree = ast.parse((ROOT / "engine" / "night_actions.py").read_text(encoding="utf-8")) # 结构分层：行动函数在 night_actions
     fns = {n.name: n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
     for name in ("_gravekeeper_action", "_gargoyle_action", "_dream_action", "_medium_action"):
         names = {n.id for n in ast.walk(fns[name]) if isinstance(n, ast.Name)} \
