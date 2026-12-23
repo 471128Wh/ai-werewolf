@@ -303,3 +303,37 @@ def test_e01_invalid_targets_counted_at_pick_target():
     ports.get().raw["seer"] = f"{goods[0]}号"
     assert night._pick_target(g, None, seer, "seer", goods, "选择", retries=1) == goods[0]
     assert g["eval_meta"]["invalid_targets"][seer.id] == 1
+
+
+# ── v22.1 大改批5：金丝雀补杀（存活变异→必杀测试）──
+def test_witch_cannot_self_save():
+    """封板判定1（P1-8）：刀口是女巫本人时，就算说"救"也不自救——解药不耗、无救记录。金丝雀补杀：女巫可自救。"""
+    g = make_game()
+    w = next(p for p in g.players if p.role == "女巫")
+    class _Save(FakeDecider):
+        def ai_decide(self, g_, p_, phase, extra_task="", temperature=None, max_tokens=None):
+            return {"content": "救"} if phase == "witch" else super().ai_decide(g_, p_, phase, extra_task, temperature, max_tokens)
+    ports.install_fake(_Save())
+    night._witch_potion(g, None, w, w.id, True, True, True)
+    assert w.flags["antidote"] == 1 and g["witch_used"]["antidote"] is False, "自救被放行：解药已耗"
+    assert not any(e.get("kind") == "救" and e.get("actor") == w.id for e in g["night_log"])
+
+
+def test_double_knife_breaks_guard():
+    """机械狼双刀破盾：第二刀无视守卫/解药，目标必死（cause 双刀）。金丝雀补杀：破盾刀失效。"""
+    g = make_game(); v = _villager(g)
+    g["day"] = 2; g["guard_target"] = v.id; g["knife_second"] = v.id
+    night._resolve(g, None)
+    assert v.alive is False and any(d["cause"] == "双刀" and d["pid"] == v.id for d in g.deaths), "双刀被守卫挡住"
+
+
+def test_last_wolf_fallback_delegation(monkeypatch):
+    """小狼全灭时狼队协商必须交给 _last_wolf_knife 补位（机械狼/石像鬼独立接刀，封板 R-79）。金丝雀补杀：最后一狼无人接刀。"""
+    import config
+    from engine import wolf_talk
+    g = make_game()
+    for p in g.players:
+        if p.role in config.WOLF_TEAM_ROLES: p.alive = False
+    called = []
+    monkeypatch.setattr(wolf_talk, "_last_wolf_knife", lambda g_, c_: called.append(1) or 7)
+    assert night._wolf_round(g, None) == 7 and called == [1], "无人接刀时未走补位"

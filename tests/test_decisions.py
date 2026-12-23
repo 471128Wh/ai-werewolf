@@ -48,3 +48,15 @@ def test_x05_vote_intent_bool_rejected_str_accepted():
     g2 = make_game()
     decisions._parse_speech(json.dumps({"text": "z", "vote_intent": "13"}), g2, g2.players[0])
     assert g2["vote_intent"] == {}
+
+
+# ── v22.1 大改批5：金丝雀补杀 ──
+def test_emotion_read_cannot_target_self():
+    """判读不能指向自己：target==本人拒收（False）且不写 opponent_reads；指向别人才入库。金丝雀补杀：判读可指向自己。"""
+    from agents import decisions
+    from util import make_game
+    g = make_game(); p = g.players[0]
+    assert decisions.store_emotion_read(g, p, {"target": p.id, "verdict": "真情绪", "why": "自查"}) is False
+    assert g["opponent_reads"][p.id] == []
+    q = next(x for x in g.players if x.id != p.id)
+    assert decisions.store_emotion_read(g, p, {"target": q.id, "verdict": "真情绪", "why": "眼神"}) is True

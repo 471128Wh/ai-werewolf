@@ -78,3 +78,15 @@ def test_b67_true_exile_vote_passes():
     assert not any("3号投5号" in e for e in memory.validate_speech_facts(g, p, "3号投了5号"))
     g.votes.append({"day": 2, "kind": "放逐PK", "ballots": {6: 7}, "tally": "7号"})
     assert not any("6号投7号" in e for e in memory.validate_speech_facts(g, p, "6号投了7号"))
+
+
+# ── v22.1 大改批5：金丝雀补杀 ──
+def test_claim_index_only_claimants():
+    """声明索引只含有声明的座位——事实核查只查"说过什么"的人。金丝雀补杀：事实核查失效。"""
+    from engine import memory
+    from util import make_game
+    g = make_game()
+    g["speeches"] = [{"day": 1, "pid": 1, "text": "我是预言家，昨晚验了8号。", "tag": "发言"}, {"day": 1, "pid": 2, "text": "今天天气不错。", "tag": "发言"}]
+    idx = memory._claim_index(g)
+    assert set(idx) == {1}, idx
+    assert idx[1]["role"] or idx[1]["checks"], "有声明却被漏记"

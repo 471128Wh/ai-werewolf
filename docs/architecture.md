@@ -7,6 +7,8 @@ config（规则与座位）→ engine（严格层→夜昼→结算→认知→�
 STATE_KEYS＝七域并集恰 55 键（core/sheriff/day/mind/night/wolf/meta）；slots＋__setattr__ 白名单＋状态键白名单；domain_of 反查。records.Death/Vote 数据类（Mapping 协议，dict(d) 成立）。S22-01：enums（Role/Phase/DeathCause/ElectionState＋TRANSITIONS）、ports.Decider Protocol、零 Any 白名单见文件头。
 ## 3. 一局的生命周期
 state.new_game（seating slug→persona 装卡；wolf_strategy/wolf_jumper 初始化）→ run_game：night.run_night（夜序 NIGHT_HANDLERS；狼队夜聊 ≥3 轮＋反驳轮＋提案聚合；_pick_target 统一解析＋重问一次＋invalid_targets 计数）→ night._resolve（Death 落 pending_deaths）→ day.run_day：settle.settle_chain(dawn)（幂等/白名单/免疫/胜负穿插/事件 emit）→ 警长竞选状态机（pending/interrupted/cancelled/done）→ 发言轮（ports.ask_speech→_polish_speech 四闸：骨架/预告/事实核查/科技词→软截断）→ 警长归票 → 投票（D-04 分层；_collect_ballots 归票锚定；护栏 _check_vote_reason）→ PK → 放逐（白痴翻牌/警徽流/遗言）→ check_win（屠边，无屠城 D-19）→ 局终 record_game/database.record_game/learning.absorb_game_errors/review。
+
+结构分层（v22.1）：night.py／day.py 只留编排门面（run_night＋NIGHT_HANDLERS 注册／run_day＋_speech_round），对局环节分房——night_actions（神职行动）、wolf_talk（狼队协商与刀口）、night_resolve（夜间结算）、day_speech（发言闸）、exile（决斗/自爆/投票放逐）、election（警长竞选）；门面转出全部名字，对外接口与对局行为不变。
 ## 4. 信息边界（P-06/R-21-7）
 prompts.private_info 只渲染该玩家应知：角色条目经 engine/private 注册表；狼队黑板仅知情狼；刀口战果仅知情狼；刀口告知仅女巫；守墓验尸仅守墓人；互不知晓者零队友信息；performed 永不读取；observe 路由不进任何 prompt（tests/test_observe 静态 grep；audit.machine_proof_not_in_prompt）。公共板 board/evidence 只读公开记录。
 ## 5. 认知层链（C 组）

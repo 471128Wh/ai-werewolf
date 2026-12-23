@@ -115,3 +115,46 @@ def test_p02_gun_negation_holds(fake_env):
     assert settle.decide_gun_target(g, None, h) == alive_ids[0]
     fake_env.raw["gun"] = "压枪"
     assert settle.decide_gun_target(g, None, h) is None
+
+
+# ── v22.1 大改批5：金丝雀补杀（存活变异→必杀测试）──
+def test_n7_dreamer_immune_to_dawn_gunshot():
+    """N-7：梦游者天亮对夜间归属死因（含枪杀）免疫；放逐/非 dawn 不免疫；链上免疫＝不结算。金丝雀补杀：天亮枪伤免疫失效。"""
+    from engine import settle as S
+    from util import make_game as mk
+    g = mk(); p = g.players[0]; g["dreamer"] = p.id
+    for c in ("夜刀", "双刀", "毒杀", "枪杀"):
+        assert S._immune(g, p, c, "dawn") is True, c
+    assert S._immune(g, p, "放逐", "dawn") is False and S._immune(g, p, "枪杀", "exile") is False
+    settled = S.settle_chain(g, None, [{"pid": p.id, "cause": "枪杀"}], scene="dawn")
+    assert p.alive is True and settled == [] and not any(d["pid"] == p.id for d in g.deaths)
+
+
+def test_poisoned_gunner_cannot_shoot():
+    """枪权白名单：毒死的枪手不能开枪（白天无枪响）。金丝雀补杀：抑制白名单失效。"""
+    from engine import settle as S, ports
+    from util import make_game as mk
+    from fake_decider import FakeDecider as FakeDecider
+    import config
+    bid = next((b for b, spec in config.BOARDS.items() if any(r in S.GUNNERS for r in (spec.get("gods") or []) + (spec.get("wolves") or []))), "classic")
+    g = mk(bid); h = next((p for p in g.players if p.role in S.GUNNERS), None)
+    assert h is not None, "无枪手板"
+    class _Gun(FakeDecider):
+        def ai_decide(self, g_, p_, phase, extra_task="", temperature=None, max_tokens=None):
+            return {"content": str(next(q.id for q in g_.players if q.id != p_.id and q.alive))}
+    ports.install_fake(_Gun())
+    S.settle_chain(g, None, [{"pid": h.id, "cause": "毒杀"}], scene="dawn")
+    assert h.alive is False and not any(d["cause"] == "枪杀" for d in g.deaths), "毒死的枪手开枪了"
+
+
+def test_win_check_stops_chain_before_next_death():
+    """胜负穿插：一死即判胜负；已分胜负立即停链，后续事件不再结算。金丝雀补杀：胜负判定被跳过。"""
+    import config
+    from engine import settle as S
+    from util import make_game as mk
+    g = mk()
+    wolves = [p for p in g.players if p.role in config.WOLF_TEAM_ROLES]
+    for w in wolves[1:]: w.alive = False
+    v = next(p for p in g.players if p.role == "村民")
+    S.settle_chain(g, None, [{"pid": wolves[0].id, "cause": "夜刀"}, {"pid": v.id, "cause": "毒杀"}], scene="dawn")
+    assert wolves[0].alive is False and g.winner and v.alive is True, "胜负已定后链上后续死亡不得结算"

@@ -27,11 +27,11 @@ MUTATIONS = [
     ("engine/wolf_talk.py", "actors = [w for w in alive(g) if w.role in config.WOLF_TEAM_ROLES]", "actors = [w for w in alive(g) if w.role in config.WOLF_ROLE_NAMES]", "机械狼参与夜间协商", ["tests/test_rules.py"]),
     # ── 夜间结算边界 ──
     ("engine/night_resolve.py", "if guarded and saved:", "if guarded or saved:", "同守同救不再死", ["tests/test_night.py"]),
-    ("engine/night_actions.py", "if save_ok and knife and knife != witch.id and", "if save_ok and knife and", "女巫可自救（封板判定1回退）", ["tests/test_badge.py"]),
+    ("engine/night_actions.py", "if save_ok and knife and knife != witch.id and", "if save_ok and knife and", "女巫可自救（封板判定1回退）", ["tests/test_badge.py", "tests/test_night.py"]),
     ("engine/night_resolve.py", 'if g["dreamer"] == tgt:', "if False:", "梦游者免疫失效（刀口必死）", ["tests/test_boards.py"]),
-    ("engine/night_resolve.py", 'if cause == "双刀":', "if False:", "破盾刀失效（双刀被守/救挡）", ["tests/test_boards.py"]),
-    ("engine/night_resolve.py", 'elif g["mech_guard_target"] == pt:', "elif False:", "学习守护反伤失效", ["tests/test_boards.py"]),
-    ("engine/wolf_talk.py", "if not actors:", "if False:", "最后一狼无人接刀", ["tests/test_boards.py"]),
+    ("engine/night_resolve.py", 'if cause == "双刀":', "if False:", "破盾刀失效（双刀被守/救挡）", ["tests/test_boards.py", "tests/test_night.py"]),
+    ("engine/night_resolve.py", 'elif g["mech_guard_target"] == pt:', "elif False:", "学习守护反伤失效", ["tests/test_boards.py", "tests/test_night.py"]),
+    ("engine/wolf_talk.py", "if not actors:", "if False:", "最后一狼无人接刀", ["tests/test_boards.py", "tests/test_night.py"]),
     # ── v20 新增：N/G 组防护 ──
     ("engine/night_actions.py", '"狼人" if by_id(g, t).role in config.WOLF_ROLE_NAMES else "好人"', '"好人"', "预言家验机械狼洗白（N-2 回退）", ["tests/test_boards.py"]),
     ("engine/night_actions.py", 'camp = "狼人" if d.get("role") in config.WOLF_ROLE_NAMES else "好人"', 'camp = "好人"', "守墓人验狼恒好人（G-5 阵营）", ["tests/test_gravekeeper.py"]),
