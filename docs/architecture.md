@@ -20,6 +20,7 @@ ports.ask_decide→decisions.ai_decide→llm.call_llm（resolve_provider 路由�
 ## 8. 事件溯源（S22-03）
 events.Event 冻结（seq/day/phase/kind/actor/detail）；emit 局内序号单调；fold 幂等；与 settle_chain 双轨对照（tests/contracts）。glog 快照九字段＋事件列；snapshot_state 带 prompt_version（N22-06）。
 ## 9. 界面与观察（W/N）
+蓝图分层（v22.1）：web/app.py 留工厂（app／共享一局 GAME·COMM·THREAD／开关／_install_all／_run／DEBUG 路由，160 行）；路由分三张蓝图——routes_game（对局，12 条）、routes_eval（评测档案，15 条）、routes_workshop（工坊，3 条）；页面骨架 web/pages._page；蓝图经 web.state.S 在调用时读 web.app 模块属性（契约测试 W.GAME = … 照旧有效）。
 web/app.py 路由表 ROUTE_TABLE：既有七路由契约不变；v22 新路由全部只读、开关默认关（SSE_ON/CF_ON/COACH_ON/DEBUG_ON）；观察页全文、按座位筛选；时间线 timeline.build/compare_decisions；回放 replay.snapshot/days/render/step；私密面板可视化 profiles.private_viz（演化日志＋多样性 SVG＋读法表含对人类的读法）；导出 export.to_json/html/markdown＋desensitize；档案 profiles.leaderboard/profile_page；成本 cost.summary/alert/report；规则卡 workshop.rules_cards；场景 scenarios.names/build；评分 judge.aggregate_ratings；工坊 workshop.validate_board/persona/scenario。
 ## 10. 基础设施（R 组）
 database.Repo/UnitOfWork/Result/HOT/UNIFY_DIMS/install_repo（热路径无盘 I/O）；meta.familiar_block_db/tactic_line_db/UnitOfWork/Result；cassette（prompt_hash→响应；RECORD/REPLAY 默认关；desensitize；wrap Decider）；audit.audit_prompt/intercept/assert_public_only/machine_proof_not_in_prompt（注入语料 ≥5）。

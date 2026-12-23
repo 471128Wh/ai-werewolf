@@ -2,7 +2,7 @@
 ## 0. 现状
 - 结构分层已提交（d2bbd20）：day.py/night.py 门面＋6 子模块；README 文件数 153；全量 487 绿。
 - 大改批5：金丝雀存活 9 条 → 8 个必杀测试＋4 条测试清单补 test_night；金丝雀 45/45 已达成（B16c；双胞胎锚点加前文唯一定位，test_structure 加锚点唯一性护栏）。
-## 1. 下一块（既定）——✅ web 蓝图拆分已完成（B17）
+## 1. 下一块（既定）——✅ web 蓝图拆分已完成（B17）；✅ 账房拆分 meta_store+meta_hints / scoring_dims 已完成（B20-B22，门面转出；DATA 留门面、meta_store 经 _data() 调用时读）
 - web/app.py（443 行）拆蓝图：对局路由 / 评测档案 / 工坊；app.py 留工厂＋GAME 共享状态＋DEBUG 路由。契约测试只打 URL（test_client）＋app.url_map。
 - GAME 在 _install_all 里重绑（global）：蓝图里的路由必须在调用时读 web.app.GAME（不能 import 时绑定）；先看 test_w_contracts._ready 怎么塞 GAME。
 ## 2. 惯例

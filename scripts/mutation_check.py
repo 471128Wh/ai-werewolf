@@ -17,7 +17,7 @@ MUTATIONS = [
     ("engine/meta.py", "vk = pkey(g, by_id(g, vid))", "vk = pkey(g, by_id(g, d[\"pid\"]))", "恩怨方向反转（记恨自己）", ["tests/test_meta.py"]),
     ("engine/meta.py", "cur[tgt.id] = min(cur.get(tgt.id, 5) + bias, cap)", "cur[tgt.id] = min(cur.get(tgt.id, 5) - bias, cap)", "信念偏置方向反转", ["tests/test_meta.py"]),
     ("engine/meta.py", 'if gn - gr.get("game", 0) > decay:', 'if gn - gr.get("game", 0) > 500:', "恩怨衰减失效", ["tests/test_meta.py"]),
-    ("engine/meta.py", 'his = [x for x in prof.get("grudges", []) if x.get("target") == me_key]', 'his = [x for x in my if x.get("target") == key]', "档案恩怨视角写反（他记得你↔你记得他）", ["tests/test_meta.py"]),
+    ("engine/meta_hints.py", 'his = [x for x in prof.get("grudges", []) if x.get("target") == me_key]', 'his = [x for x in my if x.get("target") == key]', "档案恩怨视角写反（他记得你↔你记得他）", ["tests/test_meta.py"]),
     ("engine/meta.py", "if bias > 0:", "if False:", "bias=0 归零失效（理由仍写入）", ["tests/test_meta.py"]),
     ("engine/meta.py", "min(cur.get(tgt.id, 5) + bias, cap)", "cur.get(tgt.id, 5) + bias", "竞技护栏封顶失效", ["tests/test_meta.py"]),
     # ── 机械狼/石像鬼互不知晓（双向隔离）──
