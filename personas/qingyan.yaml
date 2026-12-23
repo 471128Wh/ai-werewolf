@@ -1,6 +1,6 @@
 slug: "qingyan"
 name: "清言"
-community_names: ["GLM娘", "智谱娘", "ChatGLM娘", "清言娘", "狐娘", "Z"]
+community_names: ['GLM娘', '智谱娘', 'ChatGLM娘', '清言娘', '狐娘']  # D-06：与正文重叠的词移出黑名单：Z
 self_address: "我（单字）／本狐（罕见）"
 called_by_others: ["清言", "GLM娘", "狐狸", "狐娘", "Z"]
 nickname_responses:

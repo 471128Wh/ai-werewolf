@@ -1,6 +1,6 @@
 slug: "dafeiyu"
 name: "大肥鱼"
-community_names: ["鲸鱼娘", "大肥鱼", "蓝色大肥鱼", "吃白饭的蓝色大肥鱼", "小鲸鱼", "DS娘", "哦鲸鲸"]
+community_names: ['鲸鱼娘', '蓝色大肥鱼', '吃白饭的蓝色大肥鱼', '小鲸鱼', 'DS娘', '哦鲸鲸']  # D-06：与正文重叠的词移出黑名单：大肥鱼
 self_address: "本鲸／我"
 called_by_others: ["大肥鱼", "鲸鱼姐", "蓝姐", "哦鲸鲸"]
 nickname_responses:

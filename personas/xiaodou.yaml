@@ -1,6 +1,6 @@
 slug: "xiaodou"
 name: "小豆"
-community_names: ["豆包娘", "小豆", "小豆包", "配音的"]
+community_names: ['豆包娘', '小豆包', '配音的']  # D-06：与正文重叠的词移出黑名单：小豆
 self_address: "人家／我"
 called_by_others: ["小豆", "小豆包", "配音的"]
 nickname_responses:

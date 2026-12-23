@@ -1,6 +1,6 @@
 slug: "xiaochai"
 name: "小柴"
-community_names: ["小柴", "柴柴", "ChainGPT"]
+community_names: ['柴柴', 'ChainGPT']  # D-06：与正文重叠的词移出黑名单：小柴
 self_address: "我啦／我"
 called_by_others: ["小柴", "柴柴", "中二仔"]
 nickname_responses:

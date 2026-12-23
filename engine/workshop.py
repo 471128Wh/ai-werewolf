@@ -55,7 +55,12 @@ def validate_persona(card: dict) -> list:
 def validate_scenario(sc: dict) -> list:
     """场景校验：name／board／roles 座位。输入：场景；输出：错误列表；不抛。"""
     errs: list = []
-    if not isinstance(sc, dict) or not sc.get("name"):
+    if isinstance(sc, str):  # N22-16：允许传场景名——按场景库解析后再校验
+        from engine import scenarios as _scn
+        sc = _scn.load_scenarios().get(sc)
+        if sc is None:
+            return ["场景不存在"]
+    if not isinstance(sc, dict) or not (sc.get("name") or sc.get("id")):  # N22-16：第 6 包场景以 id 命名——有 id 即可
         return ["场景缺 name"]
     if sc.get("board") not in config.BOARDS:
         errs.append(f"板子不存在 {sc.get('board')}")

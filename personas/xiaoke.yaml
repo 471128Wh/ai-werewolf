@@ -1,6 +1,6 @@
 slug: "xiaoke"
 name: "小克"
-community_names: ["小克", "小克劳德", "3.7"]
+community_names: ['小克劳德', '3.7']  # D-06：与正文重叠的词移出黑名单：小克
 self_address: "人家（撒娇时）／我"
 called_by_others: ["小克", "小克劳德", "3.7", "小丫头"]
 nickname_responses:

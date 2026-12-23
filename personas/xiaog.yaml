@@ -1,6 +1,6 @@
 slug: "xiaog"
 name: "小G娘"
-community_names: ["Grok娘", "小G娘", "小G", "xAI娘", "雌小鬼", "小恶魔"]
+community_names: ['Grok娘', 'xAI娘', '小恶魔']  # D-06：与正文重叠的词移出黑名单：小G娘、小G、雌小鬼
 self_address: "本姑娘／我"
 called_by_others: ["小G", "小G娘", "Grok娘", "雌小鬼", "小恶魔"]
 nickname_responses:

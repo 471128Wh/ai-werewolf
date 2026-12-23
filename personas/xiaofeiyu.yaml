@@ -1,6 +1,6 @@
 slug: "xiaofeiyu"
 name: "小肥鱼"
-community_names: ["小肥鱼", "小鲸鱼", "DeepSeek酱", "DS娘"]
+community_names: ['小鲸鱼', 'DeepSeek酱', 'DS娘']  # D-06：与正文重叠的词移出黑名单：小肥鱼
 self_address: "本鱼／我"
 called_by_others: ["小肥鱼", "小鲸鱼", "DS酱"]
 nickname_responses:

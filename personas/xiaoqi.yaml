@@ -1,6 +1,6 @@
 slug: "xiaoqi"
 name: "小奇"
-community_names: ["Kimi娘", "月之暗面娘", "Moonshot娘", "月亮", "太空兔"]
+community_names: ['Kimi娘', '月之暗面娘', 'Moonshot娘', '太空兔']  # D-06：与正文重叠的词移出黑名单：月亮
 self_address: "我"
 called_by_others: ["小奇", "Kimi娘", "月之暗面", "月亮", "太空兔"]
 nickname_responses:

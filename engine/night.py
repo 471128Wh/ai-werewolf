@@ -231,6 +231,23 @@ def _parse_tactic(raw):
     return None
 
 
+def _affirmed(g, target) -> bool:
+    """本夜狼频道里是否有人肯定提出刀 target（B-62/C-01 分界：只有被肯定提过，"不同意"才算反对；协商无果的兜底不算）。输入：g、目标座位；输出：bool；不抛。"""
+    if target is None:
+        return False
+    key = f"刀{target}号"
+    for e in g.get("wolf_channel") or []:
+        txt = str((e or {}).get("text") or "")
+        if key in txt and not negates(txt, "刀"):
+            return True
+    return False
+
+
+def _disagrees(txt) -> bool:
+    """反对判定唯一出口（B-62）：明说"不同意"，或未被否定的"反对"。输入：发言原文；输出：bool；不抛。"""
+    return ("不同意" in txt) or ("反对" in txt and not negates(txt, "反对"))
+
+
 def _agrees(txt) -> bool:
     """同意判定唯一出口（B-62）。输入：发言原文；输出：bool；不抛。"""
     return ("同意" in txt) and not negates(txt, "同意")
@@ -360,7 +377,7 @@ def _wolf_round(g, comm):
     _chat_round(g, comm, actors, prev_lines)  # X22-04 闲聊轮（非刀口）
     proposal = _aggregate_knife(g, comm, actors, stances, goods)
     # 有界反驳轮：只对不同者追问，提案人可改刀，结果全队可见
-    objections = [(pid, txt) for pid, t, txt in stances if proposal and t is not None and t != proposal and not _agrees(txt)]  # C-01：否定句站位为 None，不算反对
+    objections = [(pid, txt) for pid, t, txt in stances if proposal and not _agrees(txt) and ((_disagrees(txt) and _affirmed(g, proposal)) or (t is not None and t != proposal))]  # C-01+B-62：否定句站位 None 不算反对；明说"不同意"算  # C-01：否定句站位为 None，不算反对
     if objections and proposal:
         for pid, txt in objections:
             g["wolf_channel"].append({"day": g["day"], "round": TALK_ROUNDS + CHAT_ROUNDS + 1, "pid": pid, "text": f"（反对刀{proposal}号）{txt}"})

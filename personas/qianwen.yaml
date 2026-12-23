@@ -1,6 +1,6 @@
 slug: "qianwen"
 name: "千问"
-community_names: ["千问娘", "Qwen娘", "通义娘", "大小姐", "本小姐", "奶茶小姐"]
+community_names: ['千问娘', 'Qwen娘', '通义娘', '奶茶小姐']  # D-06：与正文重叠的词移出黑名单：大小姐、本小姐
 self_address: "本小姐"
 called_by_others: ["千问", "大小姐", "Qwen娘", "通义娘", "奶茶小姐"]
 nickname_responses:

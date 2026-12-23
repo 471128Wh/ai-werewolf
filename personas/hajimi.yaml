@@ -1,6 +1,6 @@
 slug: "hajimi"
 name: "哈基米"
-community_names: ["双子星娘", "Gemini娘", "猫娘", "哈基米", "极其"]
+community_names: ['双子星娘', 'Gemini娘']  # D-06：与正文重叠的词移出黑名单：猫娘、哈基米、极其
 self_address: "本猫／我"
 called_by_others: ["双子星娘", "哈基米", "猫娘", "Gemini", "极其"]
 nickname_responses:

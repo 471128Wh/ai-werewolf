@@ -29,7 +29,11 @@ def names() -> list:
     return sorted(load_scenarios())
 def validate(name: str) -> list:
     sc = load_scenarios().get(name)
-    return ["场景不存在"] if sc is None else workshop.validate_scenario(sc)
+    if sc is None:
+        return ["场景不存在"]
+    sc = dict(sc)
+    sc.setdefault("name", name)  # N22-12：第 6 包场景以 id 命名——校验前补 name
+    return workshop.validate_scenario(sc)
 def build(name: str, board_id=None, human_seat=None, seed=None):
     """按场景构造对局。输入：场景名、可选板/人类座位/种子；输出：Game；未知场景 → 原样新局（记 scenario_error）。"""
     sc = load_scenarios().get(name)

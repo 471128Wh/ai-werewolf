@@ -117,7 +117,7 @@ def test_d06_seating_slugs_have_cards():
 def test_d06_state_wires_slug_and_fallback():
     """D-06 接线：new_game 给 AI 座位装 slug（有卡＝全字段卡；无卡＝config 条目兜底且 name 正确）；人类座位 None。"""
     from util import make_game
-    g = make_game(seed=1)
+    g = make_game(seed=1, human_seat=11)  # Z-52 同类：默认人类座位 11（util.make_game 默认评测模式）
     assert g.personas[11] is None, "默认人类 11 号无人设"
     assert g.personas[1]["slug"] == "doujie" and g.personas[1]["name"] == "豆姐"
     assert g.personas[3]["slug"] in ("qianwen", "xiaoqi") and g.personas[3]["name"] == seating.NAME_OF[g.personas[3]["slug"]]

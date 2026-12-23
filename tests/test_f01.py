@@ -33,11 +33,14 @@ def test_f01_election_vote_two_stages(fake_env):
     g = make_game("classic", seed=1)
     seer, wolf = _role(g, "预言家"), _role(g, "狼人")
     other = next(q.id for q in g.players if q.id not in (seer.id, wolf.id))  # v22.0-snap-007 修订：seed=1 时 3 号是预言家，硬编码失效
-    g["ever_ran_for_sheriff"] = {seer.id: True, wolf.id: True, other: True}
+    other2 = next(q.id for q in g.players if q.id not in (seer.id, wolf.id, other))  # v22.0-snap-007 修订：两名退水者 → 首轮 8 票可平票（9 票奇数不可能平）
+    g["ever_ran_for_sheriff"] = {seer.id: True, wolf.id: True, other: True, other2: True}
     stay = [seer.id, wolf.id]
-    others = [q.id for q in g.players if q.id not in stay]
+    others = [q.id for q in g.players if q.id not in stay and q.id not in (other, other2)]
     for i, q in enumerate(others):
-        fake_env.votes[(q, "sheriff_vote")] = f"{stay[i % 2]}号|看发言"  # 五五开 → 平票
+        fake_env.votes[(q, "sheriff_vote")] = f"{stay[i % 2]}号|看发言"  # 8 票四四开 → 平票
+    fake_env.votes[(other, "sheriff_vote")] = f"{stay[0]}号|看发言"  # PK 轮：退水者有票——8+2=10 票五五开 → 仍平票
+    fake_env.votes[(other2, "sheriff_vote")] = f"{stay[1]}号|看发言"
     day._election_vote(g, None, stay, stay)
     kinds = [v["kind"] for v in g.votes]
     assert kinds == ["警长", "警长PK"]

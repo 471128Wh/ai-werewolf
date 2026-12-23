@@ -64,12 +64,18 @@ def fact_sheet(g) -> list[dict]:
     return facts
 
 
+_VILLAGER_CLAIM = re.compile(r"我(?:就|其实|真的|是)(?:一名|一个|本局的)?村民")  # C2202："我是村民"也是身份声明
+
+
 def extract_claims(pid: int, text: str, day: int) -> list[Claim]:
     """抽取一段发言的 claim。输入：座位、文本、天；输出：list[Claim]（否定句不计）；不抛。"""
     out: list[Claim] = []
     for m in B._SELF_CLAIM.finditer(text):
         if not negates(text, m.group(0)):
             out.append(Claim(pid, day, "身份", m.group(1), None, text[:60]))
+    for m in _VILLAGER_CLAIM.finditer(text):  # C2202：狼先装村民、后翻身份，必须被抓
+        if not negates(text, m.group(0)):
+            out.append(Claim(pid, day, "身份", "村民", None, text[:60]))
     for m in B._CHECK.finditer(text):
         out.append(Claim(pid, day, "查验", B._norm_check(m.group(2)), int(m.group(1)), text[:60]))
     for m in _VOTE_CLAIM.finditer(text):

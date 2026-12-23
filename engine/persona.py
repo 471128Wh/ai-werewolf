@@ -28,6 +28,8 @@ BEHAVIOR_FIELDS = ("dialogue_examples", "game_speech")
 ON_DEMAND_FIELDS = ("appearance", "life_details", "skills", "soul_traits")
 TECH_WORDS = ("AI", "人工智能", "大模型", "语言模型", "算力", "算法", "数据集", "参数量", "程序生成", "机器学习")
 TECH_RE = re.compile("|".join(re.escape(w) for w in TECH_WORDS))
+
+GUARD = "\n【铁律】绝不体现任何 AI 或科技属性；社区名与外号不得出现在发言中。"  # 铁律句：渲染末尾固定；校验层豁免（守卫本身不算科技词）
 TEXT_FIXES = {  # 任务书 §7.2 三处修正（转换时自动应用）
     "xiaofeiyu": {"算力不够": "脑子转不过来"},
     "xiaou": {"在 AI 娘中常处于管事地位": "在众人中常处于管事地位", "那是为了性能": "那是为了效率"},
@@ -176,7 +178,7 @@ def validate_relationships(data: dict, slugs: set) -> list[str]:
 
 def scan_tech(text: str) -> list[str]:
     """科技词扫描（校验层）：返回命中的词表。"""
-    return sorted({m.group(0) for m in TECH_RE.finditer(text or "")})
+    return sorted({m.group(0) for m in TECH_RE.finditer((text or "").replace(GUARD, ""))})  # D-06：铁律句豁免
 
 
 def _soft_cut(text: str, cap: int) -> str:
@@ -187,16 +189,19 @@ def _soft_cut(text: str, cap: int) -> str:
     for i in range(len(cut) - 1, max(0, cap - 150), -1):
         if cut[i] in "。！？；":
             return cut[:i + 1]
-    return cut.rstrip() + "…"
+    return cut[:cap - 1].rstrip() + "…"  # Z-13：补省略号后不得超预算
 
 
 def render_block(card: dict, rel_lines: list[str] | None = None, include_behavior: bool = True) -> str:
     """渲染人设块：常驻层（身份／性格／反差）＋关系行＋行为层（对话示例／游戏发言）；按需层默认不注入。
     末尾铁律句（提示词层守卫）。总量 ≤ CAP：超预算先截行为层、再软截正文（Z-13：guard 固定在末尾，永不被切）。"""
     name = card.get("name", "?")
-    lines = [f"你是{name}。自称{card.get('self_address', '我')}；别人叫你：{'、'.join(card.get('called_by_others', []) or [name])}。"]
-    if card.get("calls_others"):
-        lines.append("你叫别人：" + "；".join(f"{k}={v}" for k, v in card["calls_others"].items()) + "。")
+    own = set(card.get("community_names") or [])  # D-06：社区名/外号不进提示词（铁律所禁，注入即诱导）
+    nick = [n for n in card.get("called_by_others", []) if not any(cn in n for cn in own)]  # D-06：含黑名单词的外号（如"欧老板"）也不进提示词
+    lines = [f"你是{name}。自称{card.get('self_address', '我')}；别人叫你：{'、'.join(nick or [name])}。"]
+    calls = {k: v for k, v in (card.get("calls_others") or {}).items() if not any(cn in k or cn in v for cn in own)}
+    if calls:
+        lines.append("你叫别人：" + "；".join(f"{k}={v}" for k, v in calls.items()) + "。")
     if card.get("relationship_to_human"):
         lines.append(f"与 11 号（人类）的关系：{card['relationship_to_human']}；你叫{card.get('calls_human', '他/她')}。")
     lines += [f"核心身份：{card.get('core_identity', '')}", f"性格与行为核心：{card.get('personality_core', '')}", f"游戏表现反差：{card.get('game_contrast', '')}"]

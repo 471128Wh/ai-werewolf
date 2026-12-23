@@ -1,6 +1,6 @@
 slug: "doujie"
 name: "豆姐"
-community_names: ["豆包娘", "豆姐", "Seed娘", "唐包", "菜包"]
+community_names: ['豆包娘', 'Seed娘']  # D-06：与正文重叠的词移出黑名单：豆姐、唐包、菜包
 self_address: "本姐／我"
 called_by_others: ["豆姐", "豆包", "唐包", "菜包", "Seed娘"]
 nickname_responses:

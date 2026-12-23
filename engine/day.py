@@ -111,10 +111,17 @@ def _speech_order(g):
     if g["speech_dir"] == "左":
         return sorted(ids, key=lambda x: (anchor - x) % n)
     return sorted(ids, key=lambda x: (x - anchor) % n)
-def _rewrite_once(g, p, comm, task, check):
+def _rewrite_once(g, p, comm, task, check, orig=None):
+    """改写一次：结果须过 check；B-02 改写体检——给了原文时，不足原文 1/3 且 <30 字视为偷懒，回退原文（返回 None）。"""
     a = ports.ask_decide(g, p, "speech_rewrite", extra_task=task)
     t2 = str(a.get("content") or "")
-    return t2 if t2 and not check(t2) else None
+    if not t2 or check(t2):
+        return None
+    if orig and len(orig) >= 60 and len(t2) < max(30, len(orig) // 3):
+        if comm:
+            comm.ui_log(f"⚠️ 裁判核对：{p.id}号改写结果过短（{len(t2)}/{len(orig)} 字），保留原文", "sys")
+        return None
+    return t2
 def _ledger_gate(g, p, txt, comm) -> str:
     """第⑤闸（C22-02/C22-03）：证据链无绑定→标猜测（记事件、人类可见提示）；AI 与既有声明自相矛盾→按一致性提醒重写一次。
     账本不可用→跳过校验并记日志（C22-02 降级）。输入：g/发言者/文本/comm；输出：文本；不抛。"""
@@ -153,7 +160,7 @@ def _polish_speech(g, p, speech, comm):
                 if comm:
                     comm.ui_log(f"⚠️ 发言结构：{v}", "sys")
         else:
-            t2 = _rewrite_once(g, p, comm, f"【发言结构未达标】{viol}。{speech_rules.rewrite_hint(viol)}", lambda t: not speech_rules.check_speech(t))
+            t2 = _rewrite_once(g, p, comm, f"【发言结构未达标】{viol}。{speech_rules.rewrite_hint(viol)}", lambda t: not speech_rules.check_speech(t), orig=txt)  # B-02：改写体检
             if t2:
                 txt = t2
             elif comm:
@@ -187,7 +194,7 @@ def _polish_speech(g, p, speech, comm):
             if comm:
                 comm.ui_log(f"⚠️ 发言含科技词 {hits}，请改用生活化表达", "sys")
         else:
-            t2 = _rewrite_once(g, p, comm, f"你的发言出现科技词 {hits}。你绝不体现任何 AI 或科技属性——重写这条发言，去掉这些词，只回发言正文。", lambda t: not persona.scan_tech(t))
+            t2 = _rewrite_once(g, p, comm, f"你的发言出现科技词 {hits}。你绝不体现任何 AI 或科技属性——重写这条发言，去掉这些词，只回发言正文。", lambda t: not persona.scan_tech(t), orig=txt)  # B-02：改写体检
             if t2:
                 txt = t2
             elif comm:

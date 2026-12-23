@@ -40,7 +40,7 @@ MUTATIONS = [
     ("engine/settle.py", 'if cause not in ("夜刀", "双刀", "毒杀", "枪杀"):', 'if cause not in ("夜刀", "双刀", "毒杀"):', "天亮枪伤免疫失效（N-7 回退）", ["tests/test_settle.py"]),
     ("engine/day.py", "_idiot_speech(g, comm, exiled)", "pass # N-8 缺失：翻牌无发言", "白痴翻牌无发言（N-8 回退）", ["tests/test_boards.py"]),
     # ── v22.0-snap-007 Z-61：决斗到好人——骑士以死谢罪 ──
-    ("engine/day.py", 'settle.settle_chain(g, comm, [{"pid": p.id, "cause": "决斗", "lw": False, "actor": t}], scene="exile") # Z-61：骑士以死谢罪', "pass # Z-61 回退", "决斗到好人骑士不死（Z-61 回退）", ["tests/test_boards.py"]),
+    ("engine/day.py", 'settle.settle_chain(g, comm, [{"pid": p.id, "cause": "决斗", "lw" : False, "actor": t}], scene="exile")  # Z-61：骑士以死谢罪', "pass # Z-61 回退", "决斗到好人骑士不死（Z-61 回退）", ["tests/test_boards.py"]),
     # ── 结算链四步/白名单/胜负穿插 ──
     ("engine/settle.py", 'if cause not in config.GUN_OK_CAUSES and cause != "双刀":', "if False:", "抑制白名单失效（毒死也能开枪）", ["tests/test_settle.py"]),
     ("engine/settle.py", "if check_win(g):", "if False:", "胜负判定被跳过（枪跑到胜负前）", ["tests/test_settle.py"]),

@@ -87,7 +87,7 @@ def test_mech_guard_reflects_poison():
     g["mech_guard_target"] = v.id
     night._resolve(g, None)
     assert v.alive is True
-    assert any(d["cause"] == "反伤" and d["pid"] == 1 for d in g.deaths)
+    assert any(d["cause"] == "反伤" and d["pid"] == g["poison_actor"] for d in g.deaths)
 def test_dream_twice_kills():
     g = make_game()
     v = _villager(g)
