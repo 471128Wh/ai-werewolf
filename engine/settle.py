@@ -90,6 +90,7 @@ def settle_chain(g, comm, events_in, scene="dawn") -> list:
             _last_words(g, comm, p, scene)
         settled.append((p, e))
         events.emit(g, "death", p.id, cause=cause)  # S22-03：与 g.deaths 双轨
+        events.emit(g, "settle", p.id, cause=cause) # S22-03：settle 类计数与结算链一致
         if check_win(g):
             break
         if p.role not in GUNNERS:

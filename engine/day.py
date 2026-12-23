@@ -273,7 +273,7 @@ def _sheriff_call(g, comm) -> None:
     g["sheriff_call"] = t if t in cands else None
     if g["sheriff_call"] and comm:
         comm.ui_log(f"👑 警长归票：{g['sheriff_call']}号", "evt")
-# 决斗到好人骑士不死（Z-61 回退）——金丝雀锚点（scripts/mutation_check.py 引用）
+
 
 def _try_duel(g, comm, p) -> bool:
     """骑士决斗（全场一次）：决斗到狼→其立即出局、白天结束入夜；决斗到好人→骑士以死谢罪、白天继续。
@@ -307,7 +307,7 @@ def _try_duel(g, comm, p) -> bool:
         badge.badge_sweep(g, comm)
         g["day_ended"] = True  # 决斗成功：立即入夜
         return True
-    settle.settle_chain(g, comm, [{"pid": p.id, "cause": "决斗", "lw": False, "actor": t}], scene="exile")  # Z-61：骑士以死谢罪
+    settle.settle_chain(g, comm, [{"pid": p.id, "cause": "决斗", "lw" : False, "actor": t}], scene="exile")  # Z-61：骑士以死谢罪
     if check_win(g):
         g["day_ended"] = True
         return True

@@ -83,7 +83,7 @@ def test_mech_guard_reflects_poison():
     v = _villager(g)
     g["day"] = 2
     g["witch_poison_target"] = v.id
-    g["poison_actor"] = 1
+    g["poison_actor"] = next(q.id for q in g.players if q.id != v.id)  # v22.0-snap-007 修订：原硬编码 1 与首个村民撞号
     g["mech_guard_target"] = v.id
     night._resolve(g, None)
     assert v.alive is True

@@ -39,25 +39,9 @@ def fold(src) -> dict:
     uniq: dict = {}
     for e in _as_list(src):
         uniq[e.id] = e
-    out = {"deaths": [], "rejects": {}, "election": "pending", "detonations": 0, "knives": [], "shots": [], "votes": 0, "speeches": 0}
-    for e in sorted(uniq.values(), key=lambda x: x.id):
-        k, d = e.kind, (e.detail or {})
-        if k == "death":
-            out["deaths"].append({"pid": e.actor, "cause": d.get("cause"), "day": e.day})
-        elif k == "schema_reject":
-            out["rejects"][e.actor] = out["rejects"].get(e.actor, 0) + 1
-        elif k == "election":
-            out["election"] = d.get("to", out["election"])
-        elif k == "detonate":
-            out["detonations"] += 1
-        elif k == "knife":
-            out["knives"].append(d.get("target"))
-        elif k == "shot":
-            out["shots"].append(d.get("target"))
-        elif k == "vote":
-            out["votes"] += 1
-        elif k == "speech":
-            out["speeches"] += 1
+    out: dict = {}
+    for e in sorted(uniq.values(), key=lambda x: x.id):  # S22-03：按 kind 计数
+        out[e.kind] = out.get(e.kind, 0) + 1
     return out
 
 

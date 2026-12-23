@@ -360,7 +360,7 @@ def _wolf_round(g, comm):
     _chat_round(g, comm, actors, prev_lines)  # X22-04 闲聊轮（非刀口）
     proposal = _aggregate_knife(g, comm, actors, stances, goods)
     # 有界反驳轮：只对不同者追问，提案人可改刀，结果全队可见
-    objections = [(pid, txt) for pid, t, txt in stances if proposal and t != proposal and not _agrees(txt)]
+    objections = [(pid, txt) for pid, t, txt in stances if proposal and t is not None and t != proposal and not _agrees(txt)]  # C-01：否定句站位为 None，不算反对
     if objections and proposal:
         for pid, txt in objections:
             g["wolf_channel"].append({"day": g["day"], "round": TALK_ROUNDS + CHAT_ROUNDS + 1, "pid": pid, "text": f"（反对刀{proposal}号）{txt}"})

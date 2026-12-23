@@ -22,8 +22,8 @@ def load_scenarios() -> dict:
             d = yaml.safe_load(p.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001 —— 坏场景不阻塞加载
             continue
-        if isinstance(d, dict) and d.get("name"):
-            out[str(d["name"])] = d
+        if isinstance(d, dict) and (d.get("name") or d.get("id")):
+            out[str(d.get("name") or d["id"])] = d  # N22-12：第 6 包场景以 id 命名
     return out
 def names() -> list:
     return sorted(load_scenarios())

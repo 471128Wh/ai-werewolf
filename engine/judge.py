@@ -42,7 +42,7 @@ def budget_take() -> bool:
 
 
 def family_of(slug: str) -> str:
-    return str(FAMILY_OF.get(slug, slug))
+    return str(FAMILY_OF.get(slug) or (str(slug).split("-", 1)[-1] if "-" in str(slug) else slug))  # N22-02：未登记 slug 按 '-' 后缀归族
 
 
 def pick_judges(candidates: dict, target_slug: str, k: int = 3) -> list:
