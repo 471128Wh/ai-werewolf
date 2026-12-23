@@ -51,8 +51,11 @@ def test_mutation_anchors_resolve():
         if not path.exists():
             missing.append(f"{desc}: 文件不存在 {rel}")
             continue
-        if old not in path.read_text(encoding="utf-8"):
+        src = path.read_text(encoding="utf-8")
+        if old not in src:
             missing.append(f"{desc}: 锚点未找到 {rel}")
+        elif src.count(old) != 1: # B16：锚点必须唯一——脚本 replace(old, new, 1) 只改第一处，双胞胎行会打偏
+            missing.append(f"{desc}: 锚点出现 {src.count(old)} 次（双胞胎行）{rel}")
     assert not missing, "金丝雀锚点失配：\n" + "\n".join(missing)
 def test_mutation_script_structure():
     """E-04：先全量基线绿再逐突变；逐突变不用 -x；分母=len(MUTATIONS)。"""

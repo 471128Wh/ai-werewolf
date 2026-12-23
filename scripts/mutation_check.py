@@ -12,7 +12,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MUTATIONS = [
     # ── 元金丝雀：自伤必须被发现（测试体系本身要能变红）──
-    ("tests/test_meta.py", "assert g1.beliefs[holder.id][target.id] == 6", "assert g1.beliefs[holder.id][target.id] == 99", "元金丝雀：自伤必须被发现", ["tests/test_meta.py"]),
+    ("tests/test_meta.py", '    target = next(p for p in g1.players if meta.pkey(g1, p) == meta.pkey(g0, g0.players[0]))\n    assert g1.beliefs[holder.id][target.id] == 6  # 5 + 1，封顶6（金丝雀元锚点）', '    target = next(p for p in g1.players if meta.pkey(g1, p) == meta.pkey(g0, g0.players[0]))\n    assert g1.beliefs[holder.id][target.id] == 99  # 5 + 1，封顶6（金丝雀元锚点）', "元金丝雀：自伤必须被发现", ['tests/test_meta.py']),
     # ── 方向锁死区（恩怨/机械狼/衰减/封顶）──
     ("engine/meta.py", "vk = pkey(g, by_id(g, vid))", "vk = pkey(g, by_id(g, d[\"pid\"]))", "恩怨方向反转（记恨自己）", ["tests/test_meta.py"]),
     ("engine/meta.py", "cur[tgt.id] = min(cur.get(tgt.id, 5) + bias, cap)", "cur[tgt.id] = min(cur.get(tgt.id, 5) - bias, cap)", "信念偏置方向反转", ["tests/test_meta.py"]),
